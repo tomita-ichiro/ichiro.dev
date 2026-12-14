@@ -197,7 +197,7 @@ function drawFrontTexture(photo: HTMLImageElement | null, isDark: boolean): THRE
 
   ctx.fillStyle = isDark ? '#f472b6' : '#ff8247';
   ctx.font = '600 21px "JetBrains Mono", monospace';
-  ctx.fillText('CS GRAD · AI AUTOMATION · OT SEC', 44, 766);
+  ctx.fillText('AI AUTOMATION · BACKEND · OT SEC', 44, 766);
 
   ctx.strokeStyle = 'rgba(255,255,255,0.15)';
   ctx.lineWidth = 1.5;
@@ -278,7 +278,7 @@ function drawBackTexture(isDark: boolean): THREE.CanvasTexture {
 
   ctx.fillStyle = isDark ? '#3b82f6' : '#60a5fa';
   ctx.font = '600 20px "JetBrains Mono", monospace';
-  ctx.fillText('BACKEND · AI AUTOMATION · OT SECURITY', cx, cy + 205);
+  ctx.fillText('AI AUTOMATION · BACKEND · OT SECURITY', cx, cy + 205);
 
   ctx.fillStyle = 'rgba(255,255,255,0.62)';
   ctx.font = '500 18px "JetBrains Mono", monospace';

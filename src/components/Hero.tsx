@@ -143,8 +143,8 @@ export function Hero({ onOpenTerminal }: HeroProps) {
           <p className="max-w-md text-[13.5px] leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
             Computer Science graduate (<strong className="text-[var(--text)]">UiTM · CGPA 3.79 · ANC</strong>) and{' '}
             <strong className="text-[var(--text)]">PETRONAS Scholar</strong>. Building practical{' '}
-            <span className="text-[var(--text)]">backend/full-stack software</span>,{' '}
-            <span className="text-[var(--accent-a)]">AI workflow automation (n8n, Node-RED, Python)</span>, and{' '}
+            <span className="text-[var(--accent-a)]">AI workflow automation (n8n, Hermes Agent, Node-RED, Python)</span>,{' '}
+            <span className="text-[var(--text)]">backend &amp; systems integrations</span>, and{' '}
             <span className="text-[var(--accent-b-soft)]">hardened OT/cybersecurity labs</span>.
           </p>
 
@@ -298,9 +298,9 @@ export function Hero({ onOpenTerminal }: HeroProps) {
               <span className="text-[var(--accent-b-soft)]">SHRDC · 2026</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-              Connecting <strong className="text-[var(--text)]">n8n AI Agents</strong>,{' '}
+              Connecting <strong className="text-[var(--text)]">n8n &amp; Hermes AI Agents</strong>,{' '}
               <strong className="text-[var(--text)]">Node-RED / Siemens S7-1200</strong>, and{' '}
-              <strong className="text-[var(--text)]">Wazuh SIEM &amp; mTLS</strong> into secure, observable systems.
+              <strong className="text-[var(--text)]">Wazuh SIEM &amp; mTLS</strong> into secure, automated systems.
             </p>
           </div>
         </motion.div>
@@ -310,7 +310,7 @@ export function Hero({ onOpenTerminal }: HeroProps) {
       <div className="relative z-20 border-t border-[var(--line)] bg-[var(--bg-elevated)]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-2 px-4 py-2.5 font-mono-tech text-[9px] uppercase tracking-[0.12em] text-[var(--text-muted)] sm:px-6 sm:text-[10px] sm:tracking-[0.2em] lg:px-8">
           <span className="truncate">ICHIRO.DEV · SELANGOR, MY</span>
-          <span className="hidden sm:inline">BACKEND · AI WORKFLOW AUTOMATION · OT &amp; CYBERSECURITY</span>
+          <span className="hidden sm:inline">AI &amp; WORKFLOW AUTOMATION · BACKEND · OT &amp; CYBERSECURITY</span>
           <a href="#work" className="shrink-0 text-[var(--text)] transition hover:text-[var(--accent-a)]">
             <span className="sm:hidden">EXPLORE ↓</span>
             <span className="hidden sm:inline">SCROLL TO EXPLORE ↓</span>

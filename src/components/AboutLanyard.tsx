@@ -5,8 +5,8 @@ import { PROFILE, TRAITS } from '../data/portfolioData';
 import { Lanyard3D } from './Lanyard3D';
 
 const HEADLINE_PHRASES = [
-  'Systems Builder.',
   'AI Workflow Automator.',
+  'Systems Builder.',
   'Security-Minded Engineer.',
   'PETRONAS Scholar.',
 ];
@@ -102,8 +102,8 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
                 Microsoft Power Automate. More recently, through MARA-funded hands-on training at{' '}
                 <strong className="text-[var(--text)]">SHRDC</strong>, I expanded into{' '}
                 <strong className="text-[var(--text)]">
-                  n8n AI Agents, PGVector RAG, Node-RED, Siemens S7-1200 OT telemetry, mTLS MQTT hardening, OPNsense,
-                  and Wazuh SIEM
+                  n8n &amp; Hermes AI Agents, PGVector RAG, Node-RED, Siemens S7-1200 OT telemetry, mTLS MQTT hardening,
+                  OPNsense, and Wazuh SIEM
                 </strong>
                 .
               </p>

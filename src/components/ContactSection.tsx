@@ -116,8 +116,8 @@ export function ContactSection() {
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
                 Open to full-time roles in{' '}
-                <strong className="text-[var(--text)]">Backend / Full-Stack Engineering</strong>,{' '}
-                <strong className="text-[var(--text)]">AI &amp; Workflow Automation</strong>, and{' '}
+                <strong className="text-[var(--text)]">AI &amp; Workflow Automation</strong>,{' '}
+                <strong className="text-[var(--text)]">Backend / Systems Engineering</strong>, and{' '}
                 <strong className="text-[var(--text)]">Cybersecurity / OT Security</strong>.
               </p>
 

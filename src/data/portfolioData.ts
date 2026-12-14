@@ -80,7 +80,7 @@ export const PROFILE = {
   domain: 'ichiro.dev',
   monogram: 'IT',
   headline:
-    'Backend & Full-Stack Dev · AI & Workflow Automation · Cybersecurity Trainee',
+    'AI & Workflow Automation · Backend & Systems · OT & Cybersecurity',
   location: 'Selangor, Malaysia',
   status: 'OPEN TO FULL-TIME ROLES · MALAYSIA',
   email: 'ichiro051202@gmail.com',
@@ -99,7 +99,7 @@ export const PROFILE = {
 };
 
 export const HERO_STATS = [
-  { value: '09', label: 'Verified Public Repos', accent: 'ember' as const },
+  { value: '11', label: 'Verified Public Repos', accent: 'ember' as const },
   { value: '3.79', label: 'BSc CS (Hons.) CGPA · ANC', accent: 'cobalt' as const },
   { value: '02', label: 'Industry Internships', accent: 'ember' as const },
   { value: 'PESP', label: 'PETRONAS Scholar', accent: 'cobalt' as const },
@@ -134,8 +134,37 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'ot-plc-live-monitor',
+    id: 'hermes-job-scout-agent',
     index: '02',
+    title: 'Hermes MY Job Scout Agent (Skills + Cron + Telegram)',
+    shortTitle: 'Hermes Job Scout',
+    category: 'AI & Automation',
+    year: '2026',
+    tagline:
+      'Autonomous Hermes Agent skill, weekday 8:00 AM MYT Telegram cron digest, grounded direct-page verification, CSV dedupe, and offline HTML dashboard.',
+    summary:
+      'Built during SHRDC Generative AI & Agentic Automation training to treat job scouting like an auditable data pipeline—verifying live Apply pages instead of trusting snippets, preventing hallucinated pay, and generating a self-contained offline tracker.',
+    role: 'Agent Skill & Automation Developer (Individual Assessment)',
+    problem:
+      'Generic LLM job prompts often return dead links, expired snippets, invented salaries, or duplicate listings across daily runs.',
+    architecture:
+      'Weekday Cron (0 8 * * 1-5 MYT) -> Hermes Agent (job-scout-my + grounded-citations skills) -> Direct Detail-Page Verification & Exact-URL CSV Dedupe -> Grounded Markdown Shortlist, Deterministic Node.js Offline HTML Dashboard, and <1,500-char Telegram Digest.',
+    highlights: [
+      '13-step reusable Hermes SKILL.md enforcing live Apply-control checks, <3-year experience ceiling, and explicit "Not stated" pay honesty',
+      'Automated weekday 8:00 AM MYT Telegram digest capped strictly under 1,500 characters (with 1-line empty-run status)',
+      'Zero-dependency Node.js RFC-4180 CSV parser & offline dashboard generator backed by 8/8 CI tests and live GitHub Pages demo',
+    ],
+    verifiedResults: '8/8 automated CI verification checks passing + live GitHub Pages sample dashboard (9 tracked roles).',
+    tech: ['Hermes Agent', 'Agent Skills', 'Telegram Bot', 'Cron', 'Node.js', 'GitHub Actions', 'GitHub Pages'],
+    githubUrl: 'https://github.com/tomita-ichiro/hermes-job-scout-agent',
+    liveUrl: 'https://tomita-ichiro.github.io/hermes-job-scout-agent/',
+    image: '/images/projects/hermes-job-scout.png',
+    accent: 'cobalt',
+    featured: true,
+  },
+  {
+    id: 'ot-plc-live-monitor',
+    index: '03',
     title: 'OT Monitor — Siemens S7-1200 Live Telemetry Dashboard',
     shortTitle: 'OT // MONITOR',
     category: 'Cybersecurity & OT',
@@ -165,7 +194,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ot-mqtt-tls-security-lab',
-    index: '03',
+    index: '04',
     title: 'OT MQTT mTLS Security Lab — Hardened Telemetry Pipeline',
     shortTitle: 'OT mTLS Broker',
     category: 'Cybersecurity & OT',
@@ -192,7 +221,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'attendwise-fyp',
-    index: '04',
+    index: '05',
     title: 'AttendWise — Intelligent QR Attendance System (FYP)',
     shortTitle: 'AttendWise FYP',
     category: 'Full-Stack & Mobile',
@@ -220,7 +249,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mymahir-it-ticket-triage',
-    index: '05',
+    index: '06',
     title: 'MyMahir IT Ticket Triage (AI Classification)',
     shortTitle: 'IT Ticket Triage',
     category: 'AI & Automation',
@@ -247,7 +276,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'real-time-hand-gesture',
-    index: '06',
+    index: '07',
     title: 'Real-Time Hand Gesture Recognition',
     shortTitle: 'Gesture Vision',
     category: 'AI & Automation',
@@ -272,8 +301,36 @@ export const PROJECTS: ProjectItem[] = [
     accent: 'cobalt',
   },
   {
+    id: 'ichiro-dev-portfolio',
+    index: '08',
+    title: 'ichiro.dev — Interactive 3D Engineering Portfolio',
+    shortTitle: 'ichiro.dev',
+    category: 'Frontend & Tools',
+    year: '2026',
+    tagline:
+      'Sanitized public source showcase for ichiro.dev featuring a Verlet-physics 3D WebGL lanyard, ResizeObserver SVG architecture explorer, and Cloudflare Workers edge CI/CD.',
+    summary:
+      'Engineered with React 19, TypeScript, Three.js React Three Fiber, Framer Motion, and Lenis—deployed on Cloudflare Workers Static Assets with strict TLS 1.3 security headers and separated from private personal assets.',
+    role: 'Creator & Front-End / Edge Engineer',
+    problem:
+      'Most developer portfolios rely on static templates without demonstrating real interactive engineering, physics simulation, or edge production hygiene.',
+    architecture:
+      'Private Production Repo -> Cloudflare Workers Builds CI/CD (Vite + VITE_WEB3FORMS_KEY) -> Cloudflare Global Edge (Strict TLS 1.3, HSTS, 301 canonical redirect, Web Analytics) + Sanitized Public Source Mirror (All Rights Reserved).',
+    highlights: [
+      'Custom 7-segment Verlet-physics 3D WebGL lanyard with 0px-offset pixel-accurate window raycasting and mobile touch stage',
+      'Dynamic ResizeObserver SVG topology canvas, Ctrl+K interactive terminal, reference-counted Lenis modal scroll lock, and View Transition theme wipe',
+      'Dual-repo protection strategy: live production deployed from private repo while public mirror passes 5/5 hygiene checks + Vite CI',
+    ],
+    verifiedResults: 'Live at https://ichiro.dev + public source showcase CI passing (5/5 hygiene checks + TypeScript/Vite build).',
+    tech: ['React 19', 'TypeScript', 'Three.js / R3F', 'Tailwind v4', 'Framer Motion', 'Lenis', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/tomita-ichiro/ichiro.dev',
+    liveUrl: 'https://ichiro.dev',
+    image: '/images/projects/ichiro-dev-arch.png',
+    accent: 'ember',
+  },
+  {
     id: 'interactive-study-guides',
-    index: '07',
+    index: '09',
     title: 'Interactive Study Guides Collection',
     shortTitle: 'Study Guides Hub',
     category: 'Frontend & Tools',
@@ -301,7 +358,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'birthday-love-letter-template',
-    index: '08',
+    index: '10',
     title: 'Birthday & Love-Letter Interactive Template',
     shortTitle: 'Floral Template',
     category: 'Frontend & Tools',
@@ -329,7 +386,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'diploma-portfolio-website',
-    index: '09',
+    index: '11',
     title: 'Diploma Portfolio Website (2022 Archive)',
     shortTitle: '2022 Diploma Site',
     category: 'Frontend & Tools',
@@ -556,17 +613,17 @@ export const ARCHITECTURES: ArchitectureBlueprint[] = [
 export const CAPABILITIES = [
   {
     num: '01',
-    title: 'Backend, Full-Stack & Mobile Systems',
+    title: 'AI & Workflow Automation',
     description:
-      'Building maintainable APIs, structured databases, and clean user interfaces across Python, Java, PHP, Dart/Flutter, TypeScript, and React — backed by real enterprise banking internship experience.',
-    tags: ['Python', 'REST APIs', 'Flutter / BLoC', 'React / TypeScript', 'Java', 'PHP', 'PostgreSQL / MySQL'],
+      'Designing practical AI agents, RAG pipelines, and scheduled workflows using n8n, Hermes Agent, Node-RED, Microsoft Power Automate, Azure AI Language, and PGVector to eliminate repetitive manual operations.',
+    tags: ['n8n', 'Hermes Agent', 'PGVector RAG', 'Node-RED', 'Azure AI Language', 'Power Automate', 'Webhooks'],
   },
   {
     num: '02',
-    title: 'AI & Workflow Automation',
+    title: 'Backend, Full-Stack & Mobile Systems',
     description:
-      'Designing practical AI agents, RAG pipelines, and automated operational workflows using n8n, Node-RED, Microsoft Power Automate, Azure AI Language, and PGVector.',
-    tags: ['n8n', 'Node-RED', 'PGVector RAG', 'Azure AI Language', 'Power Automate', 'OpenAI API', 'Webhooks'],
+      'Building maintainable APIs, structured databases, and clean user interfaces across Python, TypeScript/Node.js, Dart/Flutter, Java, PHP, and React — backed by real enterprise banking internship experience.',
+    tags: ['Python', 'REST APIs', 'TypeScript / Node.js', 'Flutter / BLoC', 'React', 'PostgreSQL / MySQL', 'Java / PHP'],
   },
   {
     num: '03',
@@ -586,9 +643,9 @@ export const SKILLS: { name: string; group: Exclude<SkillGroup, 'All'>; tag: str
   { name: 'Java (Android)', group: 'Languages', tag: 'FYP' },
   { name: 'PHP', group: 'Languages', tag: 'Backend' },
   { name: 'SQL', group: 'Languages', tag: 'Relational' },
-  { name: 'n8n', group: 'AI & Automation', tag: 'Workflows' },
-  { name: 'Node-RED', group: 'AI & Automation', tag: 'OT / IoT' },
+  { name: 'n8n & Hermes Agents', group: 'AI & Automation', tag: 'AI Agents' },
   { name: 'PGVector / RAG', group: 'AI & Automation', tag: 'GenAI' },
+  { name: 'Node-RED', group: 'AI & Automation', tag: 'OT / IoT' },
   { name: 'Azure AI Language', group: 'AI & Automation', tag: 'NLP' },
   { name: 'Power Automate', group: 'AI & Automation', tag: 'Enterprise' },
   { name: 'OpenCV / MediaPipe', group: 'AI & Automation', tag: 'Vision' },
@@ -601,26 +658,26 @@ export const SKILLS: { name: string; group: Exclude<SkillGroup, 'All'>; tag: str
   { name: 'PostgreSQL / MariaDB', group: 'Data & Cloud', tag: 'Databases' },
   { name: 'REST APIs / WebSockets', group: 'Data & Cloud', tag: 'Integration' },
   { name: 'Git / GitHub Actions', group: 'Data & Cloud', tag: 'CI / CD' },
-  { name: 'Microsoft Azure / AWS EC2', group: 'Data & Cloud', tag: 'Cloud' },
+  { name: 'Cloudflare / Azure / AWS', group: 'Data & Cloud', tag: 'Cloud & Edge' },
   { name: 'Power BI', group: 'Data & Cloud', tag: 'Analytics' },
   { name: 'Pytest / Node Test', group: 'Data & Cloud', tag: 'QA' },
 ];
 
 export const TRAITS = [
   {
-    title: 'Systems Thinker',
+    title: 'Automation Builder',
     code: 'TRAIT // 01',
-    desc: 'I connect moving parts — from PLC registers and mTLS brokers to AI agents and clean frontends — so the entire pipeline works end to end.',
+    desc: 'Whether with n8n, Hermes Agents, Node-RED, Power Automate, or CI pipelines, I love turning repetitive manual operations into reliable workflows.',
+  },
+  {
+    title: 'Systems Thinker',
+    code: 'TRAIT // 02',
+    desc: 'I connect moving parts — from PLC registers and mTLS brokers to AI agents and clean APIs — so the entire pipeline works end to end.',
   },
   {
     title: 'Security-Minded',
-    code: 'TRAIT // 02',
-    desc: 'Trained in regulated banking confidentiality and hands-on OT hardening: least privilege, strict sanitization, and honest boundaries.',
-  },
-  {
-    title: 'Automation Builder',
     code: 'TRAIT // 03',
-    desc: 'Whether with n8n, Node-RED, Power Automate, or CI pipelines, I love eliminating repetitive manual work with reliable workflows.',
+    desc: 'Trained in regulated banking confidentiality and hands-on OT hardening: least privilege, strict sanitization, and honest boundaries.',
   },
   {
     title: 'Disciplined Athlete',
@@ -639,11 +696,11 @@ export const TIMELINE: TimelineEntry[] = [
     summary:
       'Intensive hands-on Industry 4.0 training spanning Blue Team SIEM, enterprise network segmentation, OT/ICS hardening, and Generative AI workflow automation.',
     bullets: [
-      'Built a 34-node n8n Smart Factory AI Assistant with PostgreSQL analytics, PGVector SOP RAG, Telegram/Chat routing, and Google Docs reporting.',
+      'Built a 34-node n8n Smart Factory AI Assistant (PostgreSQL + PGVector RAG + Telegram/Docs) and an autonomous Hermes Job Scout Agent with weekday Telegram cron digests.',
       'Hardened an Aedes MQTT OT telemetry pipeline with Mutual TLS 1.2+, X.509 CN binding, bcrypt auth, topic ACLs, and parameterized MariaDB logging.',
       'Configured OPNsense VLAN segmentation (Staff/Guest/IoT), Wazuh SIEM threat hunting/FIM rules, and a live read-only Siemens S7-1200 WebSocket dashboard.',
     ],
-    tags: ['Wazuh', 'OPNsense', 'Siemens S7-1200', 'Node-RED', 'n8n', 'mTLS', 'Hands-on Training'],
+    tags: ['n8n', 'Hermes Agent', 'Wazuh', 'OPNsense', 'Siemens S7-1200', 'Node-RED', 'mTLS'],
   },
   {
     period: 'Apr 2026 – Sep 2026',

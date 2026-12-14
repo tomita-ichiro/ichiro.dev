@@ -17,7 +17,7 @@ interface TermLine {
 }
 
 const QUICK_ACTIONS = [
-  { label: 'Jump to Selected Work (9 Repos)', href: '#work', tag: 'Section' },
+  { label: 'Jump to Selected Work (11 Repos)', href: '#work', tag: 'Section' },
   { label: 'Jump to Interactive Architecture Explorer', href: '#architecture', tag: 'Section' },
   { label: 'Jump to Skills & Capabilities', href: '#skills', tag: 'Section' },
   { label: 'Jump to About & 3D Swinging Lanyard', href: '#about', tag: 'Section' },
@@ -122,7 +122,7 @@ export function CommandTerminal({
     } else if (cmd === 'skills') {
       next.push({
         kind: 'out',
-        text: 'Core: Python, TypeScript/JS, Dart/Flutter, Java, PHP, SQL | Automation: n8n, Node-RED, PGVector RAG, Power Automate, Azure AI | Security/OT: Wazuh, OPNsense, mTLS MQTT, Siemens S7-1200.',
+        text: 'Core: Python, TypeScript/JS, Dart/Flutter, Java, PHP, SQL | AI & Automation: n8n, Hermes Agent, PGVector RAG, Node-RED, Power Automate, Azure AI | Security/OT: Wazuh, OPNsense, mTLS MQTT, Siemens S7-1200.',
       });
     } else if (cmd === 'shrdc') {
       next.push({
@@ -131,7 +131,7 @@ export function CommandTerminal({
       });
       next.push({
         kind: 'out',
-        text: 'Hands-on training covering Wazuh SIEM, OPNsense VLAN firewalls, Siemens S7-1200 OT hardening, Aedes mTLS MQTT, Node-RED live dashboards, and n8n Smart Factory AI RAG.',
+        text: 'Hands-on training covering n8n Smart Factory AI RAG, Hermes Agent automation & Telegram cron, Wazuh SIEM, OPNsense VLAN firewalls, Siemens S7-1200 OT hardening, Aedes mTLS MQTT, and Node-RED live dashboards.',
       });
     } else if (cmd === 'awards') {
       RECOGNITIONS.slice(0, 4).forEach((r) =>
@@ -153,7 +153,7 @@ export function CommandTerminal({
       next.push({ kind: 'accent', text: 'Toggled portfolio theme.' });
     } else if (cmd === 'neofetch') {
       next.push({ kind: 'accent', text: '  ___ _____   Host: https://ichiro.dev' });
-      next.push({ kind: 'out', text: ' |_ _|_   _|  Focus: Backend · AI Automation · OT Security' });
+      next.push({ kind: 'out', text: ' |_ _|_   _|  Focus: AI & Workflow Automation · Backend · OT Security' });
       next.push({ kind: 'out', text: '  | |  | |    Stack: React + Three.js R3F + Lenis + Cloudflare' });
       next.push({ kind: 'out', text: ' |___| |_|    Status: Open to Full-Time Roles (Malaysia)' });
     } else if (cmd === 'sudo hire ichiro') {
