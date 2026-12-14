@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* DARK MODE — Vibrant Cobalt Blue (matching Light Mode) + Rose Pink on Deep Obsidian */
+  :root,
+  html.dark {
+    --bg: #050711;
+    --bg-elevated: #0b0f1f;
+    --bg-card: rgba(13, 18, 34, 0.78);
+    --line: rgba(147, 197, 253, 0.16);
+    --line-strong: rgba(59, 130, 246, 0.42);
+    --text: #f5f7ff;
+    --text-muted: #9aa7c4;
+
+    /* Primary = Cobalt Blue (same vibrant blue family as Light Mode), Secondary = Rose Pink */
+    --accent-a: #3b82f6;
+    --accent-a-deep: #2563eb;
+    --accent-b: #ec4899;
+    --accent-b-bright: #f472b6;
+    --accent-b-soft: #f472b6;
+    --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 44%, #f472b6 100%);
+    --accent-grad-h: linear-gradient(90deg, #2563eb 0%, #ec4899 100%);
+
+    --stroke-color: rgba(255, 255, 255, 0.14);
+    --grid-line: rgba(59, 130, 246, 0.06);
+    --selection-bg: #2563eb;
+  }
+
+  /* LIGHT MODE — Preserved Cobalt Blue + Solar Ember Orange */
+  html.light {
+    --bg: #f4f5f7;
+    --bg-elevated: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --line: rgba(15, 23, 42, 0.11);
+    --line-strong: rgba(15, 23, 42, 0.24);
+    --text: #0b101b;
+    --text-muted: #4b5a70;
+
+    /* Primary = Cobalt Blue, Secondary = Ember Orange */
+    --accent-a: #2563eb;
+    --accent-a-deep: #1d4ed8;
+    --accent-b: #ea580c;
+    --accent-b-bright: #ff5a1f;
+    --accent-b-soft: #ea580c;
+    --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 45%, #ff5a1f 100%);
+    --accent-grad-h: linear-gradient(90deg, #2563eb 0%, #ff5a1f 100%);
+
+    --stroke-color: rgba(11, 16, 27, 0.14);
+    --grid-line: rgba(15, 23, 42, 0.05);
+    --selection-bg: #ff5a1f;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Architectural subtle background grid */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Giant outlined editorial text behind cutout portrait */
+.text-editorial-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke-color);
+}
+
+/* Infinite marquee for hero backdrop */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+/* Subtle glass panel */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Dual-tone atmospheric rim glow: Dark = Rose Pink Crown + Soft Blue Horizon | Light = Ember + Cobalt */
+.hero-top-arc {
+  background: radial-gradient(
+    ellipse 62% 38% at 50% 8%,
+    rgba(244, 114, 182, 0.36) 0%,
+    rgba(236, 72, 153, 0.16) 40%,
+    transparent 74%
+  );
+}
+
+.hero-bottom-glow {
+  background: radial-gradient(
+    ellipse 66% 50% at 52% 78%,
+    rgba(37, 99, 235, 0.42) 0%,
+    rgba(59, 130, 246, 0.18) 44%,
+    transparent 76%
+  );
+}
+
+html.light .hero-top-arc {
+  background: radial-gradient(
+    ellipse 58% 36% at 50% 10%,
+    rgba(255, 90, 31, 0.22) 0%,
+    rgba(255, 130, 71, 0.08) 40%,
+    transparent 74%
+  );
+}
+
+html.light .hero-bottom-glow {
+  background: radial-gradient(
+    ellipse 64% 48% at 52% 76%,
+    rgba(37, 99, 235, 0.2) 0%,
+    rgba(79, 141, 255, 0.08) 44%,
+    transparent 76%
+  );
+}
+
+/* Music equalizer bar animation */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bounce 0.72s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bounce 0.54s ease-in-out 0.15s infinite;
+}
+.eq-bar-3 {
+  animation: eq-bounce 0.84s ease-in-out 0.28s infinite;
+}
+
+/* Circular-wipe theme transition (consistent across Chromium/Edge/Chrome) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Hidden scrollbar utility for sleek horizontal mobile pill strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none;
+  }
+}

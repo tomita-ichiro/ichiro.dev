@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 540" width="552" height="540" role="img" aria-label="Ichiro Tomita 3D badge portrait placeholder">
+  <defs>
+    <linearGradient id="gb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+  </defs>
+  <rect width="552" height="540" fill="#0b1021"/>
+  <circle cx="276" cy="220" r="102" fill="url(#gb)" fill-opacity="0.28" stroke="url(#gb)" stroke-width="3"/>
+  <text x="276" y="250" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="88" font-weight="800">IT</text>
+  <text x="276" y="388" text-anchor="middle" fill="#9aa7c4" font-family="ui-monospace, monospace" font-size="16" letter-spacing="3">ICHIRO.DEV</text>
+  <text x="276" y="422" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2">PORTRAIT EXCLUDED IN PUBLIC REPO</text>
+</svg>

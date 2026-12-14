@@ -1,0 +1,750 @@
+export type ProjectCategory =
+  | 'All'
+  | 'AI & Automation'
+  | 'Cybersecurity & OT'
+  | 'Full-Stack & Mobile'
+  | 'Frontend & Tools';
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  shortTitle: string;
+  category: Exclude<ProjectCategory, 'All'>;
+  year: string;
+  tagline: string;
+  summary: string;
+  role: string;
+  problem: string;
+  architecture: string;
+  highlights: string[];
+  verifiedResults: string;
+  tech: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  image?: string;
+  accent: 'ember' | 'cobalt';
+  featured?: boolean;
+}
+
+export interface ArchNode {
+  id: string;
+  label: string;
+  sublabel: string;
+  layer: string;
+  protocol: string;
+  security: string;
+  details: string;
+  x: number;
+  y: number;
+}
+
+export interface ArchEdge {
+  from: string;
+  to: string;
+  label: string;
+}
+
+export interface ArchitectureBlueprint {
+  id: string;
+  tab: string;
+  title: string;
+  subtitle: string;
+  repoUrl: string;
+  repoLabel: string;
+  nodes: ArchNode[];
+  edges: ArchEdge[];
+}
+
+export interface TimelineEntry {
+  period: string;
+  role: string;
+  org: string;
+  location: string;
+  type: 'Training' | 'Industry' | 'Education';
+  summary: string;
+  bullets: string[];
+  tags: string[];
+}
+
+export interface RecognitionItem {
+  year: string;
+  title: string;
+  issuer: string;
+  category: 'Award' | 'Scholarship' | 'Certification' | 'Leadership';
+  detail: string;
+}
+
+export const PROFILE = {
+  name: 'Ichiro Tomita',
+  domain: 'ichiro.dev',
+  monogram: 'IT',
+  headline:
+    'Backend & Full-Stack Dev · AI & Workflow Automation · Cybersecurity Trainee',
+  location: 'Selangor, Malaysia',
+  status: 'OPEN TO FULL-TIME ROLES · MALAYSIA',
+  email: 'ichiro051202@gmail.com',
+  github: 'https://github.com/tomita-ichiro',
+  githubHandle: 'tomita-ichiro',
+  linkedin: 'https://www.linkedin.com/in/ichirotomita/',
+  linkedinHandle: 'in/ichirotomita',
+  resumePath: 'https://ichiro.dev/resume/Ichiro-Tomita-Resume.pdf',
+  audioPath: '',
+  portraits: {
+    heroFirst: '/images/portraits/hero-placeholder-1.svg',
+    heroSecond: '/images/portraits/hero-placeholder-2.svg',
+    lanyard: '/images/portraits/lanyard-placeholder.svg',
+  },
+  languages: ['Malay (Native)', 'English (Fluent)', 'Japanese (Conversational)'],
+};
+
+export const HERO_STATS = [
+  { value: '09', label: 'Verified Public Repos', accent: 'ember' as const },
+  { value: '3.79', label: 'BSc CS (Hons.) CGPA · ANC', accent: 'cobalt' as const },
+  { value: '02', label: 'Industry Internships', accent: 'ember' as const },
+  { value: 'PESP', label: 'PETRONAS Scholar', accent: 'cobalt' as const },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'smart-factory-ai-assistant',
+    index: '01',
+    title: 'Smart Factory AI Assistant (n8n + PGVector RAG)',
+    shortTitle: 'Smart Factory AI',
+    category: 'AI & Automation',
+    year: '2026',
+    tagline:
+      'End-to-end 34-node n8n orchestration unifying PostgreSQL analytics, SOP RAG, Telegram/Chat AI agent, and Google Docs reporting.',
+    summary:
+      'Built during SHRDC Generative AI practical training for a smart manufacturing scenario. Automates CSV production ingestion, PDF SOP vector indexing, multi-channel grounded Q&A, audit logging, and executive report generation.',
+    role: 'Workflow Architect & Developer (Individual Training Assessment)',
+    problem:
+      'Factory teams often switch between spreadsheets, static safety PDFs, and manual reporting tools to answer daily production and SOP questions.',
+    architecture:
+      'Four integrated pipelines inside n8n: (1) CSV Form -> Parameterized PostgreSQL upsert & totals, (2) SOP PDF Form -> Recursive splitter + 1536d embeddings -> PGVector, (3) Dual Telegram + n8n Chat triggers -> AI Agent (8-turn window memory, read-only SQL tool, PGVector SOP tool) -> chat_interactions log, and (4) SQL aggregations -> LLM executive report -> Google Docs.',
+    highlights: [
+      'Dual-channel routing across Telegram (HTML-escaped, 4000-char safe) and n8n Chat with shared session memory',
+      'Grounded system prompt paired with dedicated read-only PostgreSQL role blueprint for defense-in-depth',
+      'Automated CI graph & sanitization verifier confirming 34 valid nodes and zero leaked credentials',
+    ],
+    verifiedResults: '34-node workflow graph & sanitization CI passing on GitHub Actions.',
+    tech: ['n8n', 'PostgreSQL', 'PGVector', 'RAG', 'OpenAI API', 'Telegram Bot', 'Google Docs'],
+    githubUrl: 'https://github.com/tomita-ichiro/smart-factory-ai-assistant-n8n',
+    accent: 'ember',
+    featured: true,
+  },
+  {
+    id: 'ot-plc-live-monitor',
+    index: '02',
+    title: 'OT Monitor — Siemens S7-1200 Live Telemetry Dashboard',
+    shortTitle: 'OT // MONITOR',
+    category: 'Cybersecurity & OT',
+    year: '2026',
+    tagline:
+      'Dependency-free, read-only industrial HMI web dashboard and Node-RED WebSocket bridge for Siemens S7-1200 conveyor & tower light telemetry.',
+    summary:
+      'Created during SHRDC OT Cybersecurity training to visualize live Siemens S7-1200 PLC states alongside an existing Node-RED + MQTT pipeline without introducing any browser-to-PLC write paths.',
+    role: 'OT Dashboard & Node-RED Bridge Developer (SHRDC Machine Team 08)',
+    problem:
+      'Standard lab dashboards lacked a clear animated process view and honest stale/disconnect telemetry states while keeping OT control strictly isolated.',
+    architecture:
+      'Siemens S7-1200 -> Node-RED S7 Gateway -> Aedes MQTT -> Subscriber Flow Context -> Bridge Function + 1s Heartbeat -> WebSocket Out (/ot-live) -> Loopback-bound Read-Only Web UI.',
+    highlights: [
+      'Live CSS conveyor & motor motion synchronized strictly to PLC signal K1 plus individual TL1/TL2/TL3 tower lamps',
+      'Read-only browser client with explicit LIVE, DEMO DATA, STALE (>10s), and DISCONNECTED telemetry states',
+      'Zero external frontend dependencies; auto-launches interactive Demo Mode on HTTPS GitHub Pages',
+    ],
+    verifiedResults:
+      'Tested LIVE connected to Siemens S7-1200 in lab + live GitHub Pages demo verified via Actions CI.',
+    tech: ['Node-RED', 'WebSockets', 'Siemens S7-1200', 'MQTT', 'JavaScript', 'Node.js', 'GitHub Pages'],
+    githubUrl: 'https://github.com/tomita-ichiro/ot-plc-live-monitor-dashboard',
+    liveUrl: 'https://tomita-ichiro.github.io/ot-plc-live-monitor-dashboard/',
+    image: '/images/projects/ot-dashboard.png',
+    accent: 'cobalt',
+    featured: true,
+  },
+  {
+    id: 'ot-mqtt-tls-security-lab',
+    index: '03',
+    title: 'OT MQTT mTLS Security Lab — Hardened Telemetry Pipeline',
+    shortTitle: 'OT mTLS Broker',
+    category: 'Cybersecurity & OT',
+    year: '2026',
+    tagline:
+      'Hardened Aedes MQTT broker enforcing Mutual TLS 1.2+, X.509 CN-to-username binding, bcrypt auth, per-user topic ACLs, and audit logs.',
+    summary:
+      'Transforms an exposed plaintext OT MQTT pipeline into a defense-in-depth telemetry stack with automated security policy tests, sanitized Node-RED S7-1200 flows, and parameterized MariaDB historian inserts.',
+    role: 'OT Security Implementer (SHRDC Practical Lab)',
+    problem:
+      'Baseline OT lab brokers run plaintext TCP 1883 with anonymous pub/sub, allowing unauthorized status spoofing and SQL injection risks in dynamic historian writes.',
+    architecture:
+      'S7-1200 PLC -> Node-RED Gateway (mTLS 8883) -> Hardened Aedes Broker (CN == username + bcrypt + topic ACL + audit logs) -> Subscriber Dashboard 2.0 & Allowlisted Parameterized MariaDB Historian.',
+    highlights: [
+      'Plaintext port 1883 disabled; TLS 1.2+ with client certificates required on port 8883',
+      'Two-factor broker identity check: X.509 Certificate CN must match MQTT username plus bcrypt hash',
+      'Automated Node test suite verifying 8 authentication, CN-mismatch, and cross-user ACL rejection scenarios',
+    ],
+    verifiedResults: '8/8 automated security policy tests passing + 0 npm vulnerabilities on CI.',
+    tech: ['Node.js', 'Aedes MQTT', 'mTLS / OpenSSL', 'bcrypt', 'Node-RED', 'MariaDB', 'OT Security'],
+    githubUrl: 'https://github.com/tomita-ichiro/ot-mqtt-tls-security-lab',
+    accent: 'cobalt',
+    featured: true,
+  },
+  {
+    id: 'attendwise-fyp',
+    index: '04',
+    title: 'AttendWise — Intelligent QR Attendance System (FYP)',
+    shortTitle: 'AttendWise FYP',
+    category: 'Full-Stack & Mobile',
+    year: '2026',
+    tagline:
+      'Independent Final Year Project combining an Android/Java student app, PHP/MySQL REST API, and lecturer dashboard with 10-second dynamic QR codes.',
+    summary:
+      'Full-stack academic prototype designed to reduce proxy attendance using time-limited rotating QR tokens, role-scoped HS256 bearer authentication, validated excuse uploads, and lecturer Excel reporting.',
+    role: 'Sole Developer (UiTM BSc CS Final Year Project)',
+    problem:
+      'Static attendance sheets and reusable QR codes are easily shared outside classrooms and create manual administrative overhead for lecturers.',
+    architecture:
+      'Android Student App (Java, Retrofit, ZXing) <-> Hardened PHP/MySQL REST API (HS256 Bearer Tokens, CORS allowlist, 8 normalized tables) <-> Lecturer Web Dashboard (Dynamic 10s QR + Reports).',
+    highlights: [
+      'Dynamic QR tokens refresh every 10 seconds with duplicate, expired, and non-enrolled check-in rejection',
+      'Validated JPEG/PNG absence-excuse uploads (5 MB / 25 MP limit) stored outside public web root',
+      'End-to-end verified on a physical Android 13 device (live optical QR scan) + 38 API security assertions',
+    ],
+    verifiedResults: '20/20 original FYP functional tests + 38 API assertions + live physical QR scan.',
+    tech: ['Java', 'Android', 'PHP', 'MySQL', 'REST APIs', 'Retrofit', 'ZXing'],
+    githubUrl: 'https://github.com/tomita-ichiro/attendwise-fyp',
+    image: 'https://raw.githubusercontent.com/tomita-ichiro/attendwise-fyp/main/docs/screenshots/lecturer-dashboard.png',
+    accent: 'ember',
+    featured: true,
+  },
+  {
+    id: 'mymahir-it-ticket-triage',
+    index: '05',
+    title: 'MyMahir IT Ticket Triage (AI Classification)',
+    shortTitle: 'IT Ticket Triage',
+    category: 'AI & Automation',
+    year: '2026',
+    tagline:
+      'Team capstone serverless Azure Functions helpdesk featuring six-category ticket classification with Azure AI Language and deterministic fallback.',
+    summary:
+      'Public portfolio fork preserving full team history and highlighting my specific ownership of the AI ticket classification engine, key phrase extraction, fallback resilience, and test coverage.',
+    role: 'AI Classification Developer (Group 4 Capstone · 6 Contributors)',
+    problem:
+      'IT support desks spend manual triage time routing incoming tickets across categories and still need graceful routing when external AI APIs are unavailable.',
+    architecture:
+      'Static Web Frontend (Submission + Admin Triage) -> Azure Functions Python API -> Azure AI Language Key Phrase Extraction + Deterministic Keyword Fallback -> Cosmos DB persistence.',
+    highlights: [
+      'Six-category automated classification with confidence/evidence outputs and manual admin override',
+      'Resilient deterministic keyword fallback keeps triage operational even without live Azure AI connectivity',
+      'Public fork preserves all 4 upstream AI commits, PR #7 history, and full teammate attribution',
+    ],
+    verifiedResults: '57/57 pytest tests passing continuously on GitHub Actions CI.',
+    tech: ['Python', 'Azure AI Language', 'Azure Functions', 'Cosmos DB', 'pytest', 'JavaScript'],
+    githubUrl: 'https://github.com/tomita-ichiro/mymahir-it-ticket-triage',
+    image: 'https://raw.githubusercontent.com/tomita-ichiro/mymahir-it-ticket-triage/main/docs/screenshots/admin-dashboard.png',
+    accent: 'ember',
+  },
+  {
+    id: 'real-time-hand-gesture',
+    index: '06',
+    title: 'Real-Time Hand Gesture Recognition',
+    shortTitle: 'Gesture Vision',
+    category: 'AI & Automation',
+    year: '2025',
+    tagline:
+      'Real-time webcam gesture recognition pipeline extracting 42 MediaPipe hand landmark features classified by a deterministic Random Forest model.',
+    summary:
+      'Clean, reproducible computer-vision repository shipping verified inference and training scripts plus a tested model while keeping raw personal webcam datasets private.',
+    role: 'Developer (Reproducible Pipeline & Verification)',
+    problem:
+      'Making webcam hand-gesture classification reproducible across Windows environments without redistributing private training photos or untrusted binary pickles.',
+    architecture:
+      'OpenCV Webcam Capture -> MediaPipe 21-point Hand Landmark Extraction (42 normalized features) -> Deterministic scikit-learn RandomForestClassifier -> Real-time Overlay.',
+    highlights: [
+      'Deterministic training pipeline across 497 validated hand-landmark samples and 5 gesture classes',
+      'Clean inference-ready release without leaking private webcam images or legacy untrusted pickles',
+      'Isolated Python 3.10 virtual environment verification with pinned dependencies',
+    ],
+    verifiedResults: 'Verified live webcam inference + clean fresh-environment install on Windows 11.',
+    tech: ['Python', 'OpenCV', 'MediaPipe', 'scikit-learn', 'Computer Vision', 'NumPy'],
+    githubUrl: 'https://github.com/tomita-ichiro/real-time-hand-gesture-recognition',
+    accent: 'cobalt',
+  },
+  {
+    id: 'interactive-study-guides',
+    index: '07',
+    title: 'Interactive Study Guides Collection',
+    shortTitle: 'Study Guides Hub',
+    category: 'Frontend & Tools',
+    year: '2026',
+    tagline:
+      'Consolidated GitHub Pages learning hub combining 6 interactive exam revision apps with flashcards, quizzes, search, and isolated progress saving.',
+    summary:
+      'Unified six university revision tools (React/Vite + standalone HTML) into one reproducible multi-entry build with clean legacy URL redirects and zero copyrighted exam PDFs.',
+    role: 'Creator & Maintainer',
+    problem:
+      'Six separate study tools across scattered repositories were hard to maintain and risked losing student bookmarks.',
+    architecture:
+      'Unified Landing Hub + Multi-Entry Vite 7 Build -> 6 Direct Guide Routes with Independent localStorage Keys -> GitHub Actions Pages Deploy (dist only).',
+    highlights: [
+      'Six interactive subjects: Hypothesis Testing, Thermal Environment, Fire Safety, Computer Security, Finance, Digital Marketing',
+      'Independent browser storage keys, corrupt-state recovery, keyboard navigation, and 320px–1440px responsive layout',
+      'Retired three legacy repositories with clean automated redirects preserving existing bookmarks',
+    ],
+    verifiedResults: '21 responsive route checks passed + 0 vulnerabilities + live GitHub Pages.',
+    tech: ['React', 'Vite', 'JavaScript', 'Tailwind CSS', 'GitHub Actions', 'GitHub Pages'],
+    githubUrl: 'https://github.com/tomita-ichiro/interactive-study-guides',
+    liveUrl: 'https://tomita-ichiro.github.io/interactive-study-guides/',
+    image: '/images/projects/study-guides.png',
+    accent: 'cobalt',
+  },
+  {
+    id: 'birthday-love-letter-template',
+    index: '08',
+    title: 'Birthday & Love-Letter Interactive Template',
+    shortTitle: 'Floral Template',
+    category: 'Frontend & Tools',
+    year: '2026',
+    tagline:
+      'Reusable, accessible GitHub Template static site with centralized content config, falling petals, polaroid gallery, typewriter letter, and optional delayed audio.',
+    summary:
+      'Built from scratch as a clean, privacy-safe MIT template featuring custom SVG placeholders, reduced-motion compliance, no-JS fallback, and interaction-relative audio handling.',
+    role: 'Author & Maintainer (MIT Template Repository)',
+    problem:
+      'Turning a personal interactive greeting into a reusable public template while respecting browser autoplay policies, accessibility, and privacy.',
+    architecture:
+      'Centralized site/js/content.js Config -> Vanilla HTML/CSS/JS Engine -> Automated verify.mjs + GitHub Pages Actions (site/ only).',
+    highlights: [
+      'Configured as a GitHub Template Repository ("Use this template") with zero build step required',
+      'Optional music starts 3s after first user interaction with Promise/blocked-playback recovery and silent default',
+      'Full keyboard focus rings, skip link, ARIA live regions, reduced-motion, and readable no-JS fallback',
+    ],
+    verifiedResults: 'Live on GitHub Pages (44.6 KiB artifact), verified desktop/390px/320px.',
+    tech: ['HTML5', 'CSS3', 'Vanilla JS', 'Accessibility', 'GitHub Actions', 'Template Repo'],
+    githubUrl: 'https://github.com/tomita-ichiro/birthday-love-letter-template',
+    liveUrl: 'https://tomita-ichiro.github.io/birthday-love-letter-template/',
+    image: 'https://raw.githubusercontent.com/tomita-ichiro/birthday-love-letter-template/main/docs/screenshot.png',
+    accent: 'ember',
+  },
+  {
+    id: 'diploma-portfolio-website',
+    index: '09',
+    title: 'Diploma Portfolio Website (2022 Archive)',
+    shortTitle: '2022 Diploma Site',
+    category: 'Frontend & Tools',
+    year: '2022',
+    tagline:
+      'My early 2022 Diploma in Computer Science static portfolio — preserved, metadata-cleaned, and deployed on GitHub Pages as a historical milestone.',
+    summary:
+      'Retains the original 2022 Bootstrap design and gallery character while removing legacy PHP mail scripts, stripping photo EXIF metadata (86.2% lighter), and fixing media playback.',
+    role: 'Author (Customized HTML Codex Template)',
+    problem:
+      'Preserving an early student project authentically while modernizing asset hygiene, privacy, and GitHub Pages compatibility.',
+    architecture:
+      'Static HTML/CSS/JS/Bootstrap -> Privacy-cleaned media (MP4 seekable video + YouTube nocookie embeds) -> GitHub Pages root deployment.',
+    highlights: [
+      'Reduced photo payload from 19.74 MB to 2.73 MB (86.2% smaller) with identifying EXIF stripped',
+      'Preserved transparent template attribution ("Designed by HTML Codex · Customized by Ichiro Tomita")',
+      'Verified looping hero animation with pause/resume control, gallery video seeking, and responsive embeds',
+    ],
+    verifiedResults: 'Live HTTP 200 on GitHub Pages across desktop and mobile viewports.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
+    githubUrl: 'https://github.com/tomita-ichiro/diploma-portfolio-website',
+    liveUrl: 'https://tomita-ichiro.github.io/diploma-portfolio-website/',
+    image: 'https://raw.githubusercontent.com/tomita-ichiro/diploma-portfolio-website/main/docs/gallery-desktop.png',
+    accent: 'cobalt',
+  },
+];
+
+export const ARCHITECTURES: ArchitectureBlueprint[] = [
+  {
+    id: 'ai-automation',
+    tab: '01 · AI & n8n RAG',
+    title: 'Smart Factory AI Automation Pipeline',
+    subtitle:
+      'Multi-channel conversational agent bridging structured SQL production data, PGVector SOP retrieval, and automated executive Google Docs reporting.',
+    repoUrl: 'https://github.com/tomita-ichiro/smart-factory-ai-assistant-n8n',
+    repoLabel: 'smart-factory-ai-assistant-n8n',
+    nodes: [
+      {
+        id: 'channels',
+        label: 'Telegram + n8n Chat',
+        sublabel: 'Dual Input Triggers',
+        layer: 'Interface Layer',
+        protocol: 'HTTPS Webhook / Chat Stream',
+        security: 'Normalized input schema + HTML-escaped outbound replies (4000-char safe)',
+        details:
+          'Employees ask production or safety questions via Telegram or web chat; Normalize Chat Input standardizes source, chatId, username, and question.',
+        x: 9,
+        y: 26,
+      },
+      {
+        id: 'agent',
+        label: 'n8n AI Agent',
+        sublabel: 'LLM + 8-Turn Memory',
+        layer: 'Orchestration Layer',
+        protocol: 'LangChain Tool Calling',
+        security: 'Strict grounding prompt — refuses to invent specs or run write SQL',
+        details:
+          'Routes employee intent dynamically between live SQL analytics and semantic SOP search while preserving per-chat conversation history.',
+        x: 38,
+        y: 26,
+      },
+      {
+        id: 'postgres',
+        label: 'PostgreSQL + PGVector',
+        sublabel: 'SQL Tables & 1536d Vectors',
+        layer: 'Data & Knowledge Layer',
+        protocol: 'Parameterized SQL ($1..$7)',
+        security: 'Dedicated read-only DB role blueprint (factory_agent_ro) for Agent SQL tool',
+        details:
+          'Stores upserted production_records, employees, chat_interactions logs, and chunked SOP embeddings (topK=6 retrieval).',
+        x: 68,
+        y: 26,
+      },
+      {
+        id: 'gdocs',
+        label: 'Executive Report',
+        sublabel: 'Automated Google Docs',
+        layer: 'Reporting Layer',
+        protocol: 'OAuth2 Google Drive API',
+        security: 'Native n8n credentials only — zero hardcoded keys or personal folder IDs in repo',
+        details:
+          'Aggregates plant totals, per-machine defect rates, and latest 30 chat logs into a structured executive document.',
+        x: 53,
+        y: 74,
+      },
+    ],
+    edges: [
+      { from: 'channels', to: 'agent', label: 'Normalized Q&A' },
+      { from: 'agent', to: 'postgres', label: 'SQL + RAG (topK=6)' },
+      { from: 'postgres', to: 'gdocs', label: 'Aggregated KPIs' },
+      { from: 'agent', to: 'gdocs', label: 'Audit Log Summary' },
+    ],
+  },
+  {
+    id: 'ot-security',
+    tab: '02 · OT / ICS mTLS',
+    title: 'Hardened OT Telemetry & Live HMI Stack',
+    subtitle:
+      'Defense-in-depth industrial telemetry pipeline connecting a Siemens S7-1200 PLC to a read-only live dashboard and parameterized MariaDB historian.',
+    repoUrl: 'https://github.com/tomita-ichiro/ot-mqtt-tls-security-lab',
+    repoLabel: 'ot-mqtt-tls-security-lab',
+    nodes: [
+      {
+        id: 'plc',
+        label: 'Siemens S7-1200',
+        sublabel: 'CPU 1214C · TIA V16',
+        layer: 'Purdue Level 1 (Control)',
+        protocol: 'S7comm (TCP 102 · Isolated Lab)',
+        security: 'Hardwired E-Stop independent of software; zero browser write path',
+        details:
+          'Drives conveyor motor K1 and dual traffic-light outputs (Q0.0–Q1.0), polled read-only by the edge Node-RED gateway.',
+        x: 9,
+        y: 30,
+      },
+      {
+        id: 'broker',
+        label: 'Aedes mTLS Broker',
+        sublabel: 'Port 8883 Only (1883 Off)',
+        layer: 'Purdue Level 2–3 (Secure Conduit)',
+        protocol: 'MQTTS · TLS 1.2+ Mutual Auth',
+        security: 'Client X.509 CN == MQTT username + bcrypt hash + per-user topic ACL + audit log',
+        details:
+          'Rejects mismatched certificates, invalid hashes, and cross-user/wildcard topic access; logs all auth/ACL events to mqtt.log.',
+        x: 40,
+        y: 30,
+      },
+      {
+        id: 'dashboard',
+        label: 'OT // MONITOR Web UI',
+        sublabel: 'Read-Only WebSocket (/ot-live)',
+        layer: 'Monitoring Layer',
+        protocol: 'WebSocket JSON + 1s Heartbeat',
+        security: 'Loopback-bound local server (127.0.0.1:5173); explicit STALE >10s detection',
+        details:
+          'Renders synchronized K1 conveyor animation, tower lamps, stop count, and live downtime duration without sending PLC commands.',
+        x: 72,
+        y: 20,
+      },
+      {
+        id: 'mariadb',
+        label: 'MariaDB Historian',
+        sublabel: 'plant.traffic_light_log',
+        layer: 'Historian Layer',
+        protocol: 'Localhost 3306 · Parameterized SQL',
+        security: 'Component allowlist + ? placeholders + least-privilege INSERT/SELECT grant pattern',
+        details:
+          'Persists state-change events with millisecond Unix and human-readable timestamps while blocking dynamic SQL injection.',
+        x: 72,
+        y: 72,
+      },
+    ],
+    edges: [
+      { from: 'plc', to: 'broker', label: 'S7 -> mTLS 8883' },
+      { from: 'broker', to: 'dashboard', label: 'Read-Only WS' },
+      { from: 'broker', to: 'mariadb', label: 'Parameterized SQL' },
+    ],
+  },
+  {
+    id: 'fullstack-ai',
+    tab: '03 · Full-Stack & Cloud AI',
+    title: 'Mobile, Web & Cloud AI Applications',
+    subtitle:
+      'Production-minded client/server architectures spanning Flutter/Android apps, REST APIs, Azure AI Language fallback pipelines, and automated testing.',
+    repoUrl: 'https://github.com/tomita-ichiro/attendwise-fyp',
+    repoLabel: 'attendwise-fyp + mymahir-it-ticket-triage',
+    nodes: [
+      {
+        id: 'clients',
+        label: 'Flutter / Android / Web',
+        sublabel: 'BLoC · Java · Retrofit · ZXing',
+        layer: 'Client Tier',
+        protocol: 'HTTPS REST / JSON',
+        security: 'Session-scoped bearer tokens; no sensitive payload logging in release builds',
+        details:
+          'Cross-platform banking modules built with Flutter/BLoC at Bank Islam, plus AttendWise Android QR scanner and web dashboards.',
+        x: 10,
+        y: 45,
+      },
+      {
+        id: 'api',
+        label: 'REST API & Auth Layer',
+        sublabel: 'PHP / Python Azure Functions',
+        layer: 'Application Tier',
+        protocol: 'HS256 Bearer · Strict Validation',
+        security: 'Role + ownership enforcement, CORS allowlist, validated media uploads',
+        details:
+          'Handles dynamic 10-second QR verification, role-isolated lecturer/student queries, and serverless ticket triage endpoints.',
+        x: 42,
+        y: 45,
+      },
+      {
+        id: 'ai-engine',
+        label: 'Azure AI + Fallback',
+        sublabel: 'NLP & Deterministic Rules',
+        layer: 'Intelligence Tier',
+        protocol: 'Azure AI Language REST',
+        security: 'Graceful offline keyword fallback + confidence scoring + manual override',
+        details:
+          'Extracts key phrases and classifies IT tickets across 6 categories without breaking when cloud AI credentials are unavailable.',
+        x: 74,
+        y: 22,
+      },
+      {
+        id: 'tests',
+        label: 'Automated Verification',
+        sublabel: '57 pytest + 38 API Assertions',
+        layer: 'Quality Assurance',
+        protocol: 'GitHub Actions CI',
+        security: 'Regression-tested auth denials (401/403/404), duplicate QR & fallback paths',
+        details:
+          'Verified with CI test suites and real physical-device testing rather than relying on unverified assumptions.',
+        x: 74,
+        y: 72,
+      },
+    ],
+    edges: [
+      { from: 'clients', to: 'api', label: 'Authenticated REST' },
+      { from: 'api', to: 'ai-engine', label: 'NLP + Fallback' },
+      { from: 'api', to: 'tests', label: 'CI Regression Suite' },
+    ],
+  },
+];
+
+export const CAPABILITIES = [
+  {
+    num: '01',
+    title: 'Backend, Full-Stack & Mobile Systems',
+    description:
+      'Building maintainable APIs, structured databases, and clean user interfaces across Python, Java, PHP, Dart/Flutter, TypeScript, and React — backed by real enterprise banking internship experience.',
+    tags: ['Python', 'REST APIs', 'Flutter / BLoC', 'React / TypeScript', 'Java', 'PHP', 'PostgreSQL / MySQL'],
+  },
+  {
+    num: '02',
+    title: 'AI & Workflow Automation',
+    description:
+      'Designing practical AI agents, RAG pipelines, and automated operational workflows using n8n, Node-RED, Microsoft Power Automate, Azure AI Language, and PGVector.',
+    tags: ['n8n', 'Node-RED', 'PGVector RAG', 'Azure AI Language', 'Power Automate', 'OpenAI API', 'Webhooks'],
+  },
+  {
+    num: '03',
+    title: 'OT/ICS & Cybersecurity Operations',
+    description:
+      'Hands-on training in defensive monitoring, network segmentation, and industrial telemetry hardening: Wazuh SIEM, OPNsense VLAN firewalls, mTLS MQTT brokers, Siemens S7-1200, Wireshark, and Nmap.',
+    tags: ['Wazuh SIEM', 'OPNsense', 'MQTT / mTLS', 'Siemens S7-1200', 'Wireshark', 'Nmap', 'Linux Hardening'],
+  },
+];
+
+export type SkillGroup = 'All' | 'Languages' | 'AI & Automation' | 'Cybersecurity & OT' | 'Data & Cloud';
+
+export const SKILLS: { name: string; group: Exclude<SkillGroup, 'All'>; tag: string }[] = [
+  { name: 'Python', group: 'Languages', tag: 'Core' },
+  { name: 'TypeScript / JS', group: 'Languages', tag: 'Web & Node' },
+  { name: 'Dart / Flutter', group: 'Languages', tag: 'Bank Islam' },
+  { name: 'Java (Android)', group: 'Languages', tag: 'FYP' },
+  { name: 'PHP', group: 'Languages', tag: 'Backend' },
+  { name: 'SQL', group: 'Languages', tag: 'Relational' },
+  { name: 'n8n', group: 'AI & Automation', tag: 'Workflows' },
+  { name: 'Node-RED', group: 'AI & Automation', tag: 'OT / IoT' },
+  { name: 'PGVector / RAG', group: 'AI & Automation', tag: 'GenAI' },
+  { name: 'Azure AI Language', group: 'AI & Automation', tag: 'NLP' },
+  { name: 'Power Automate', group: 'AI & Automation', tag: 'Enterprise' },
+  { name: 'OpenCV / MediaPipe', group: 'AI & Automation', tag: 'Vision' },
+  { name: 'Wazuh SIEM', group: 'Cybersecurity & OT', tag: 'Blue Team' },
+  { name: 'OPNsense / VLANs', group: 'Cybersecurity & OT', tag: 'Firewall' },
+  { name: 'MQTT / mTLS / OpenSSL', group: 'Cybersecurity & OT', tag: 'Hardening' },
+  { name: 'Siemens S7-1200', group: 'Cybersecurity & OT', tag: 'OT / PLC' },
+  { name: 'Wireshark / Nmap', group: 'Cybersecurity & OT', tag: 'Analysis' },
+  { name: 'Linux / Kali', group: 'Cybersecurity & OT', tag: 'Systems' },
+  { name: 'PostgreSQL / MariaDB', group: 'Data & Cloud', tag: 'Databases' },
+  { name: 'REST APIs / WebSockets', group: 'Data & Cloud', tag: 'Integration' },
+  { name: 'Git / GitHub Actions', group: 'Data & Cloud', tag: 'CI / CD' },
+  { name: 'Microsoft Azure / AWS EC2', group: 'Data & Cloud', tag: 'Cloud' },
+  { name: 'Power BI', group: 'Data & Cloud', tag: 'Analytics' },
+  { name: 'Pytest / Node Test', group: 'Data & Cloud', tag: 'QA' },
+];
+
+export const TRAITS = [
+  {
+    title: 'Systems Thinker',
+    code: 'TRAIT // 01',
+    desc: 'I connect moving parts — from PLC registers and mTLS brokers to AI agents and clean frontends — so the entire pipeline works end to end.',
+  },
+  {
+    title: 'Security-Minded',
+    code: 'TRAIT // 02',
+    desc: 'Trained in regulated banking confidentiality and hands-on OT hardening: least privilege, strict sanitization, and honest boundaries.',
+  },
+  {
+    title: 'Automation Builder',
+    code: 'TRAIT // 03',
+    desc: 'Whether with n8n, Node-RED, Power Automate, or CI pipelines, I love eliminating repetitive manual work with reliable workflows.',
+  },
+  {
+    title: 'Disciplined Athlete',
+    code: 'TRAIT // 04',
+    desc: 'Taekwondo instructor, former club president, and university medallist — bringing consistency, coaching, and composure under pressure.',
+  },
+];
+
+export const TIMELINE: TimelineEntry[] = [
+  {
+    period: 'Oct 2026 – Dec 2026',
+    role: 'Cybersecurity & Network Analytics Trainee (MARA EEP)',
+    org: 'Selangor Human Resource Development Centre (SHRDC)',
+    location: 'Shah Alam, Selangor',
+    type: 'Training',
+    summary:
+      'Intensive hands-on Industry 4.0 training spanning Blue Team SIEM, enterprise network segmentation, OT/ICS hardening, and Generative AI workflow automation.',
+    bullets: [
+      'Built a 34-node n8n Smart Factory AI Assistant with PostgreSQL analytics, PGVector SOP RAG, Telegram/Chat routing, and Google Docs reporting.',
+      'Hardened an Aedes MQTT OT telemetry pipeline with Mutual TLS 1.2+, X.509 CN binding, bcrypt auth, topic ACLs, and parameterized MariaDB logging.',
+      'Configured OPNsense VLAN segmentation (Staff/Guest/IoT), Wazuh SIEM threat hunting/FIM rules, and a live read-only Siemens S7-1200 WebSocket dashboard.',
+    ],
+    tags: ['Wazuh', 'OPNsense', 'Siemens S7-1200', 'Node-RED', 'n8n', 'mTLS', 'Hands-on Training'],
+  },
+  {
+    period: 'Apr 2026 – Sep 2026',
+    role: 'Software Development Intern (Product Engineering)',
+    org: 'Bank Islam Malaysia Berhad',
+    location: 'Kuala Lumpur, Malaysia',
+    type: 'Industry',
+    summary:
+      'Six-month software engineering internship developing internal digital banking modules and workflow automation in a regulated financial environment.',
+    bullets: [
+      'Developed internal Flutter modules for operational workflows, rate feeds, and reporting using Dart, BLoC architecture, and reusable UI components.',
+      'Integrated frontend modules with backend REST APIs to retrieve, validate, and display dynamic operational data.',
+      'Automated an internal operational workflow using Microsoft Power Automate and upheld strict banking confidentiality standards.',
+    ],
+    tags: ['Flutter', 'Dart', 'BLoC', 'REST APIs', 'Power Automate', 'Git/GitHub'],
+  },
+  {
+    period: 'Apr 2024 – Sep 2026',
+    role: 'Bachelor of Computer Science (Hons.)',
+    org: 'Universiti Teknologi MARA (UiTM) Shah Alam',
+    location: 'Selangor, Malaysia',
+    type: 'Education',
+    summary:
+      'Graduated with CGPA 3.79, awarded Anugerah Naib Canselor (4× consecutive Dean’s List), and sponsored under the PETRONAS Education Sponsorship Programme (PESP).',
+    bullets: [
+      'Developed AttendWise (Android + PHP/MySQL dynamic 10s QR attendance platform) as Final Year Project.',
+      'Served in Technical & Logistics Committees across 5 major UiTM Shah Alam programmes (MDS, Campus Elections, Parlimen Mahasiswa live streaming).',
+    ],
+    tags: ['CGPA 3.79', 'Anugerah Naib Canselor', 'PETRONAS PESP Scholar'],
+  },
+  {
+    period: 'Sep 2022 – Feb 2023',
+    role: 'Information Technology Intern (Solution Development)',
+    org: 'SAE Malaysia Sdn. Bhd.',
+    location: 'Sungai Buloh, Selangor',
+    type: 'Industry',
+    summary:
+      'Six-month industrial IT & web development internship with direct exposure to real SCADA/industrial monitoring sites (TNB & PETRONAS Gas Processing Plant).',
+    bullets: [
+      'Built responsive database-backed web applications and dashboards using HTML, CSS, JavaScript, PHP, and MySQL.',
+      'Configured and troubleshot LAN/WAN connectivity and obtained NIOSH Tenaga Safety Passport for industrial site visits.',
+    ],
+    tags: ['HTML/CSS/JS', 'PHP', 'MySQL', 'LAN/WAN', 'Industrial Sites'],
+  },
+  {
+    period: 'Oct 2020 – Mar 2023',
+    role: 'Diploma in Computer Science',
+    org: 'Universiti Teknologi MARA (UiTM) Tapah',
+    location: 'Perak, Malaysia',
+    type: 'Education',
+    summary:
+      'Graduated with CGPA 3.80 (Anugerah Naib Canselor) while serving as President of Kelab Taekwondo UiTM Tapah and winning SUKIPT 2022 Bronze.',
+    bullets: [
+      'Built core foundations in programming, databases, networking, and web engineering.',
+      'Led club administration, event coordination, training, and financial oversight as Taekwondo Club President.',
+    ],
+    tags: ['CGPA 3.80', 'Anugerah Naib Canselor', 'Club President'],
+  },
+];
+
+export const RECOGNITIONS: RecognitionItem[] = [
+  {
+    year: '2026',
+    title: 'Anugerah Naib Canselor (Vice Chancellor’s Award)',
+    issuer: 'Universiti Teknologi MARA (UiTM)',
+    category: 'Award',
+    detail: 'Dean’s List across every semester for both BSc Computer Science (CGPA 3.79) and Diploma (CGPA 3.80).',
+  },
+  {
+    year: '2024–2026',
+    title: 'PETRONAS Education Sponsorship Programme (PESP) Scholar',
+    issuer: 'PETRONAS',
+    category: 'Scholarship',
+    detail: 'Full scholarship recipient for Bachelor of Computer Science (Hons.) at UiTM Shah Alam.',
+  },
+  {
+    year: '2026',
+    title: 'Microsoft Full-Stack Developer Professional Certificate',
+    issuer: 'Microsoft',
+    category: 'Certification',
+    detail: 'Verified full-stack architecture, backend services, frontend development, and modern software workflows.',
+  },
+  {
+    year: '2026',
+    title: 'AWS Kiro AI SDLC Workshop',
+    issuer: 'AWS Malaysia',
+    category: 'Certification',
+    detail: 'Hands-on team training in AI-assisted software lifecycle with Java/Spring Boot, Angular, PostgreSQL, and EC2.',
+  },
+  {
+    year: '2018–Present',
+    title: 'Taekwondo Instructor & University Medallist',
+    issuer: 'Aspirasi Taekwondo Club · UiTM',
+    category: 'Leadership',
+    detail: 'Mentoring 20+ students weekly; SUKIPT 2022 Bronze, SUPER UiTM 2025 Silver, SAF 2026 Aerodance Silver.',
+  },
+  {
+    year: '2024–2026',
+    title: 'Technical & Logistics Committee (5 Major Campus Events)',
+    issuer: 'UiTM Shah Alam',
+    category: 'Leadership',
+    detail: 'Live broadcast/OBS engineering & technical operations for Parlimen Mahasiswa, MDS, and Campus Elections.',
+  },
+];
