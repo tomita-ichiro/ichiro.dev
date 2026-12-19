@@ -99,7 +99,7 @@ export const PROFILE = {
 };
 
 export const HERO_STATS = [
-  { value: '11', label: 'Verified Public Repos', accent: 'ember' as const },
+  { value: '14', label: 'Verified Public Repos', accent: 'ember' as const },
   { value: '3.79', label: 'BSc CS (Hons.) CGPA · ANC', accent: 'cobalt' as const },
   { value: '02', label: 'Industry Internships', accent: 'ember' as const },
   { value: 'PESP', label: 'PETRONAS Scholar', accent: 'cobalt' as const },
@@ -275,8 +275,34 @@ export const PROJECTS: ProjectItem[] = [
     accent: 'ember',
   },
   {
-    id: 'real-time-hand-gesture',
+    id: 'ai-sams-face-recognition',
     index: '07',
+    title: 'AI-SAMS — AI Face Recognition Attendance System',
+    shortTitle: 'AI-SAMS Face ID',
+    category: 'AI & Automation',
+    year: '2026',
+    tagline:
+      'Completed end-to-end 128-D face recognition attendance portal featuring an in-browser webcam/photo scanner, OpenCV YuNet+SFace Python client, and PHP PDO (SQLite/MySQL) REST API.',
+    summary:
+      'Originated as a UiTM group web project (preserving full team Git history); I independently completed the missing facial recognition subsystem, migrated legacy Oracle queries to dual-mode PDO, and added full PHP + Python automated CI.',
+    role: 'AI Subsystem Lead & Backend Modernizer (Team Fork + Independent Completion)',
+    problem:
+      'The original coursework portal relied on a local Oracle XE database and left facial recognition as disconnected Python scripts without live enrollment, matching, or database persistence.',
+    architecture:
+      'Browser Teacher Scanner (faceapi-128d) & Python OpenCV Client (YuNet + SFace ONNX) -> Secured PHP 8 REST API (Session / X-API-Key, 128-D Euclidean & Cosine matching, duplicate-scan guard, audit logs) -> Unified PDO (SQLite auto-demo + MySQL/MariaDB).',
+    highlights: [
+      'Dual-mode biometric pipeline: in-browser WebRTC/photo scanner plus cross-platform Python OpenCV YuNet + SFace CLI',
+      'Multi-sample 128-D embedding averaging, enrollment validation, idempotent duplicate protection, and full recognition audit logs',
+      'Zero-setup SQLite demo mode + MySQL/MariaDB schema with bcrypt auth, passing 15/15 PHP E2E + 7/7 pytest checks on CI',
+    ],
+    verifiedResults: '15/15 PHP E2E API/lint checks + 7/7 Python pytest checks passing on GitHub Actions CI.',
+    tech: ['PHP 8 PDO', 'Python', 'OpenCV YuNet/SFace', 'REST API', 'SQLite', 'MySQL', 'GitHub Actions'],
+    githubUrl: 'https://github.com/tomita-ichiro/Student-Attendance-Management-System',
+    accent: 'cobalt',
+  },
+  {
+    id: 'real-time-hand-gesture',
+    index: '08',
     title: 'Real-Time Hand Gesture Recognition',
     shortTitle: 'Gesture Vision',
     category: 'AI & Automation',
@@ -302,7 +328,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ichiro-dev-portfolio',
-    index: '08',
+    index: '09',
     title: 'ichiro.dev — Interactive 3D Engineering Portfolio',
     shortTitle: 'ichiro.dev',
     category: 'Frontend & Tools',
@@ -330,7 +356,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'interactive-study-guides',
-    index: '09',
+    index: '10',
     title: 'Interactive Study Guides Collection',
     shortTitle: 'Study Guides Hub',
     category: 'Frontend & Tools',
@@ -358,7 +384,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'birthday-love-letter-template',
-    index: '10',
+    index: '11',
     title: 'Birthday & Love-Letter Interactive Template',
     shortTitle: 'Floral Template',
     category: 'Frontend & Tools',
@@ -385,8 +411,60 @@ export const PROJECTS: ProjectItem[] = [
     accent: 'ember',
   },
   {
+    id: 'friend-birthday-whatsapp-android',
+    index: '12',
+    title: 'Friend Birthday & WhatsApp Manager (Android)',
+    shortTitle: 'Friend Birthday App',
+    category: 'Full-Stack & Mobile',
+    year: '2025',
+    tagline:
+      'Native Android Java app with SQLite contact CRUD, 3 interactive MPAndroidChart analytics dashboards, birthday detection, and one-tap WhatsApp greeting intents.',
+    summary:
+      'CSC557 Mobile Programming app (initial login screen scaffold by teammate Syamir; full friend directory, SQLite CRUD, analytics charts, birthday detector, phone normalization, and WhatsApp integration engineered by Ichiro Tomita).',
+    role: 'Lead Android Developer (Core App, Analytics, Birthday & WhatsApp Modules)',
+    problem:
+      'Managing friend contacts, tracking upcoming birthdays across months, and launching formatted WhatsApp birthday greetings quickly from an offline-first mobile app.',
+    architecture:
+      'Android Activities (Java 11, Material Components) -> SQLiteOpenHelper (frienddatabase.db: _user & _friend) + MPAndroidChart (Pie/Bar/Line) + FriendUtils (Malaysian/international phone normalizer) -> Implicit WhatsApp API URI Intent.',
+    highlights: [
+      'Interactive 3-chart analytics dashboard: Gender PieChart, Age Group BarChart, and Monthly Birthdays LineChart',
+      'Today & 30-day upcoming birthday matcher with Malaysian/international phone normalizer launching pre-filled WhatsApp wishes',
+      'Backed by JUnit unit tests (FriendUtilsTest) and automated GitHub Actions Gradle Debug APK build CI',
+    ],
+    verifiedResults: 'Gradle testDebugUnitTest + assembleDebug APK build passing cleanly on GitHub Actions CI.',
+    tech: ['Java 11', 'Android SDK 35', 'SQLite', 'MPAndroidChart', 'WhatsApp Intent', 'JUnit', 'Gradle CI'],
+    githubUrl: 'https://github.com/tomita-ichiro/friend-birthday-whatsapp-android',
+    accent: 'cobalt',
+  },
+  {
+    id: 'senior-care-coordination-systems',
+    index: '13',
+    title: 'Senior Care Coordination System (Java EE)',
+    shortTitle: 'Senior Care EE',
+    category: 'Full-Stack & Mobile',
+    year: '2025',
+    tagline:
+      'Multi-role Java EE web system (25 Servlets, 7 JavaBeans, 29 JSP views) coordinating elderly care records, guardians, caretakers, schedules, and medical vitals.',
+    summary:
+      'Public portfolio fork of our CSC584 Enterprise Programming team project preserving all 10 of my historical commits across caretaker management, duplicate-username validation, login/admin UI, and deployment, plus a JDK 11 compilation CI workflow.',
+    role: 'Backend & UI Contributor (10 Commits · Caretaker, Auth Validation & Admin UI)',
+    problem:
+      'Care facilities need structured role-based tracking across admins, caretakers, seniors, guardians, daily activity schedules, and BMI/vitals medical logs.',
+    architecture:
+      'JSP Views (29 pages) <-> 25 Java EE HttpServlets (jBCrypt password hashing, session RBAC, duplicate-username checks) <-> 7 JavaBean Models <-> Apache Derby JDBC.',
+    highlights: [
+      'Full MVC separation across 7 entities (Admins, Caretakers, Guardians, Seniors, Activities, Schedules, Medicals)',
+      'Implemented EditCaretakerServlet, caretaker CRUD/search screens, duplicate-username validation, and login/admin CSS',
+      'Verified clean JDK 11 javac compilation across all 32 Java source files on GitHub Actions CI',
+    ],
+    verifiedResults: 'All 32 Java EE servlets & JavaBean models compile cleanly on JDK 11 GitHub Actions CI.',
+    tech: ['Java EE', 'Servlets', 'JSP', 'JDBC', 'Apache Derby', 'jBCrypt', 'GitHub Actions'],
+    githubUrl: 'https://github.com/tomita-ichiro/SeniorCareCoordinationSystems',
+    accent: 'ember',
+  },
+  {
     id: 'diploma-portfolio-website',
-    index: '11',
+    index: '14',
     title: 'Diploma Portfolio Website (2022 Archive)',
     shortTitle: '2022 Diploma Site',
     category: 'Frontend & Tools',

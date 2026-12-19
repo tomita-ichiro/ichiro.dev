@@ -17,7 +17,7 @@ interface TermLine {
 }
 
 const QUICK_ACTIONS = [
-  { label: 'Jump to Selected Work (11 Repos)', href: '#work', tag: 'Section' },
+  { label: 'Jump to Selected Work (14 Repos)', href: '#work', tag: 'Section' },
   { label: 'Jump to Interactive Architecture Explorer', href: '#architecture', tag: 'Section' },
   { label: 'Jump to Skills & Capabilities', href: '#skills', tag: 'Section' },
   { label: 'Jump to About & 3D Swinging Lanyard', href: '#about', tag: 'Section' },
