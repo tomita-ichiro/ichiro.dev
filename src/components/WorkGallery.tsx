@@ -176,41 +176,193 @@ function BespokeProjectArtwork({ project }: { project: ProjectItem }) {
     );
   }
 
-  // Interactive Study Guides 6-subject Hub preview
+  if (project.id === 'ai-sams-face-recognition') {
+    // Biometric 128-D Face Recognition Attendance HUD preview
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#060914] p-4 sm:p-5">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(59,130,246,0.3) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#2563eb]/35 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#ec4899]/28 blur-3xl" />
+
+        <div className="relative z-10 flex items-center justify-between gap-2 font-mono-tech text-[9px] uppercase tracking-[0.14em]">
+          <span className="truncate rounded border border-[#3b82f6]/45 bg-[#0d172a] px-2 py-0.5 text-[#60a5fa]">
+            128-D FACEID · YUNET + SFACE
+          </span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#22c55e]/15 px-2.5 py-0.5 font-semibold text-[#86efac]">
+            15/15 E2E PASS
+          </span>
+        </div>
+
+        <div className="relative z-10 my-auto flex items-center justify-center gap-3 py-1 sm:gap-5">
+          <svg viewBox="0 0 156 140" className="h-24 w-auto shrink-0 sm:h-28" aria-hidden="true">
+            {/* Scanner corner brackets */}
+            <path d="M 24 34 L 24 14 L 46 14" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M 110 14 L 132 14 L 132 34" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M 24 106 L 24 126 L 46 126" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M 110 126 L 132 126 L 132 106" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Face silhouette & 68-landmark mesh hint */}
+            <ellipse cx="78" cy="70" rx="34" ry="42" fill="#0d172a" fillOpacity="0.85" stroke="#60a5fa" strokeWidth="1.4" strokeDasharray="4 3" />
+            <line x1="34" y1="68" x2="122" y2="68" stroke="#f472b6" strokeWidth="1.2" strokeOpacity="0.7" />
+            {[
+              [64, 58], [92, 58], [78, 72], [67, 87], [78, 90], [89, 87], [56, 70], [100, 70],
+            ].map(([cx, cy], idx) => (
+              <circle key={idx} cx={cx} cy={cy} r="2.7" fill={idx < 3 ? '#22c55e' : '#60a5fa'} />
+            ))}
+          </svg>
+          <div className="min-w-0 space-y-1 font-mono-tech text-[9.5px]">
+            <div className="text-[#9aa7c4]">MATCH STATUS</div>
+            <div className="text-xs font-bold text-[#86efac]">VERIFIED · 96.4%</div>
+            <div className="pt-1 text-[#9aa7c4]">ENDPOINT</div>
+            <div className="truncate text-[10px] font-semibold text-[#60a5fa]">/api/face-attendance</div>
+            <div className="text-[9.5px] text-[#f472b6]">DUPE GUARD · AUDIT LOG</div>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono-tech text-[9.5px] text-[#9aa7c4] sm:text-[10px]">
+          <span className="truncate">PHP 8 PDO · WEB + PYTHON CV</span>
+          <span className="shrink-0 whitespace-nowrap text-[#60a5fa]">SQLITE + MYSQL</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === 'friend-birthday-whatsapp-android') {
+    // Android MPAndroidChart Analytics & WhatsApp Birthday Greeting preview
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#060a14] p-4 sm:p-5">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#22c55e]/22 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#2563eb]/32 blur-3xl" />
+
+        <div className="relative z-10 flex items-center justify-between gap-2 font-mono-tech text-[9px] uppercase tracking-[0.14em]">
+          <span className="truncate rounded border border-[#3b82f6]/45 bg-[#0d172a] px-2 py-0.5 text-[#60a5fa]">
+            ANDROID SDK 35 · SQLITE
+          </span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#22c55e]/15 px-2.5 py-0.5 font-semibold text-[#86efac]">
+            APK CI PASS
+          </span>
+        </div>
+
+        <div className="relative z-10 my-auto grid grid-cols-2 gap-2.5 py-2">
+          {/* Mini MPAndroidChart card */}
+          <div className="rounded-xl border border-white/10 bg-[#0d1628]/90 p-2.5">
+            <div className="font-mono-tech text-[8px] uppercase tracking-[0.12em] text-[#60a5fa]">
+              MPAndroidChart
+            </div>
+            <svg viewBox="0 0 130 68" className="mt-1.5 h-14 w-full" aria-hidden="true">
+              {/* Donut ring */}
+              <circle cx="28" cy="34" r="18" fill="none" stroke="#1e293b" strokeWidth="7" />
+              <circle cx="28" cy="34" r="18" fill="none" stroke="#60a5fa" strokeWidth="7" strokeDasharray="68 45" />
+              <circle cx="28" cy="34" r="18" fill="none" stroke="#f472b6" strokeWidth="7" strokeDasharray="34 80" strokeDashoffset="-72" />
+              {/* Mini age bars */}
+              <rect x="64" y="34" width="11" height="24" rx="3" fill="#3b82f6" />
+              <rect x="80" y="16" width="11" height="42" rx="3" fill="#60a5fa" />
+              <rect x="96" y="24" width="11" height="34" rx="3" fill="#f472b6" />
+              <rect x="112" y="40" width="11" height="18" rx="3" fill="#22c55e" />
+            </svg>
+            <div className="mt-1 font-mono-tech text-[8px] text-[#9aa7c4]">PIE · BAR · LINE CHARTS</div>
+          </div>
+
+          {/* WhatsApp Birthday Intent card */}
+          <div className="flex flex-col justify-between rounded-xl border border-[#22c55e]/30 bg-[#0b1a18]/90 p-2.5">
+            <div className="font-mono-tech text-[8px] uppercase tracking-[0.12em] text-[#86efac]">
+              TODAY&apos;S BIRTHDAY
+            </div>
+            <div className="my-1 space-y-1">
+              <div className="text-[11px] font-bold text-white">One-Tap Greeting</div>
+              <div className="font-mono-tech text-[8.5px] text-[#9aa7c4]">012 → +60 Normalizer</div>
+            </div>
+            <div className="rounded-md bg-[#22c55e]/20 px-2 py-1 text-center font-mono-tech text-[8px] font-semibold text-[#86efac]">
+              api.whatsapp.com/send ↗
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono-tech text-[9.5px] text-[#9aa7c4] sm:text-[10px]">
+          <span className="truncate">JAVA 11 · CRUD + 30D TRACKER</span>
+          <span className="shrink-0 whitespace-nowrap text-[#86efac]">MIT LICENSE</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.id === 'senior-care-coordination-systems') {
+    // Java EE MVC & 7-Entity Senior Care Coordination preview
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#060915] p-4 sm:p-5">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#ec4899]/28 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#2563eb]/32 blur-3xl" />
+
+        <div className="relative z-10 flex items-center justify-between gap-2 font-mono-tech text-[9px] uppercase tracking-[0.14em]">
+          <span className="truncate rounded border border-[#f472b6]/40 bg-[#180d1d]/90 px-2 py-0.5 text-[#f472b6]">
+            JAVA EE · 25 SERVLETS · 29 JSP
+          </span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#22c55e]/15 px-2.5 py-0.5 font-semibold text-[#86efac]">
+            JDK 11 PASS
+          </span>
+        </div>
+
+        <div className="relative z-10 my-auto grid grid-cols-3 gap-2 py-2">
+          {[
+            ['AUTH', 'jBCrypt RBAC'],
+            ['ENTITY', 'Seniors'],
+            ['STAFF', 'Caretakers'],
+            ['FAMILY', 'Guardians'],
+            ['DAILY', 'Schedules'],
+            ['VITALS', 'Medical BMI'],
+          ].map(([tag, name], idx) => (
+            <div key={name} className="rounded-lg border border-white/10 bg-[#0d1628]/90 p-2">
+              <div className={`font-mono-tech text-[8px] font-bold ${idx % 2 === 0 ? 'text-[#f472b6]' : 'text-[#60a5fa]'}`}>
+                {tag}
+              </div>
+              <div className="mt-0.5 truncate text-[10px] font-semibold text-white">{name}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono-tech text-[9.5px] text-[#9aa7c4] sm:text-[10px]">
+          <span className="truncate">APACHE DERBY JDBC · 7 BEANS</span>
+          <span className="shrink-0 whitespace-nowrap text-[#f472b6]">MVC WEB APP</span>
+        </div>
+      </div>
+    );
+  }
+
+  // Clean generic fallback for any future project without a screenshot
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#060915] p-4 sm:p-5">
       <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#60a5fa]/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#ec4899]/28 blur-3xl" />
 
       <div className="relative z-10 flex items-center justify-between font-mono-tech text-[9px] uppercase tracking-[0.16em]">
-        <span className="text-[#7dd3fc]">6 INTERACTIVE GUIDES</span>
-        <span className="rounded-full bg-[#22c55e]/15 px-2 py-0.5 text-[#86efac]">LIVE PAGES</span>
+        <span className="text-[#7dd3fc]">{project.category}</span>
+        <span className="rounded-full bg-[#3b82f6]/18 px-2 py-0.5 text-[#60a5fa]">{project.year}</span>
       </div>
 
-      <div className="relative z-10 my-auto grid grid-cols-3 gap-2 py-2">
-        {[
-          ['STATS', 'Hypothesis'],
-          ['IHS621', 'Thermal Env'],
-          ['IHS523', 'Fire Safety'],
-          ['CSC662', 'Comp Sec'],
-          ['FIN420', 'Finance'],
-          ['MKT558', 'Digital Mkt'],
-        ].map(([code, name], idx) => (
-          <div
-            key={code}
-            className="rounded-lg border border-white/10 bg-[#0d1628]/90 p-2"
-          >
-            <div className={`font-mono-tech text-[8px] font-bold ${idx % 2 === 0 ? 'text-[#7dd3fc]' : 'text-[#f472b6]'}`}>
-              {code}
-            </div>
-            <div className="mt-0.5 truncate text-[10px] font-semibold text-white">{name}</div>
-          </div>
-        ))}
+      <div className="relative z-10 my-auto space-y-2 py-2">
+        <div className="font-display text-lg font-extrabold tracking-tight text-white">
+          {project.shortTitle}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {project.tech.slice(0, 4).map((t) => (
+            <span
+              key={t}
+              className="rounded-md border border-white/10 bg-[#0d1628]/90 px-2 py-0.5 font-mono-tech text-[9px] text-[#cbd5e1]"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono-tech text-[10px] text-[#9aa7c4]">
-        <span>FLASHCARDS · QUIZZES · SEARCH</span>
-        <span className="text-[#7dd3fc]">VITE 7</span>
+        <span className="truncate">{project.title}</span>
+        <span className="shrink-0 text-[#7dd3fc]">#{project.index}</span>
       </div>
     </div>
   );
