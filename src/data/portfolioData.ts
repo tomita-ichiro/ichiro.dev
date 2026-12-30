@@ -99,7 +99,7 @@ export const PROFILE = {
 };
 
 export const HERO_STATS = [
-  { value: '14', label: 'Verified Public Repos', accent: 'ember' as const },
+  { value: '15', label: 'Verified Public Repos', accent: 'ember' as const },
   { value: '3.79', label: 'BSc CS (Hons.) CGPA · ANC', accent: 'cobalt' as const },
   { value: '02', label: 'Industry Internships', accent: 'ember' as const },
   { value: 'PESP', label: 'PETRONAS Scholar', accent: 'cobalt' as const },
@@ -163,8 +163,37 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'ot-plc-live-monitor',
+    id: 'operation-sentinel-cell',
     index: '03',
+    title: 'Operation Sentinel Cell+ — OT AI SOC & 3D Digital Twin',
+    shortTitle: 'Sentinel Cell+',
+    category: 'Cybersecurity & OT',
+    year: '2026',
+    tagline:
+      'End-to-end OT cybersecurity & grounded AI triage stack combining 6 n8n HITL workflows, Aedes mTLS broker, Wazuh SIEM, Hermes analyst, and a Three.js 3D Digital Twin.',
+    summary:
+      'Built as my SHRDC OT Cybersecurity & Generative AI Capstone for a Siemens S7-1214C pharmaceutical cold-chain cell (Production Cell 04). Enforces five safety red lines: zero direct PLC actuation from AI, mandatory human approval before any report or shop-floor banner fires, zero public tunnels, and <10ms off-topic Copilot scope control.',
+    role: 'OT Security & AI Automation Architect (SHRDC Capstone)',
+    problem:
+      'Industrial lines cannot safely allow automated AI agents to actuate PLCs, flood supervisors with noisy alerts, or hot-patch mid-batch without risking physical safety and cold-chain integrity.',
+    architecture:
+      'Siemens S7-1214C (22 tags) -> Ubuntu Node-RED Edge + Wazuh SIEM (rules 100500–100503 chained off 86600) -> Hardened Aedes mTLS :8883 (CN==user, bcrypt, ACLs) -> n8n SPPC 01–06 (6-file local RAG, prompt-injection shield, Alert Storm Breaker, zero-tunnel Telegram HITL poller) -> Authenticated Three.js 3D Digital Twin HMI + Parameterized MariaDB Historian.',
+    highlights: [
+      '6 n8n workflows (101 verified nodes) with zero-AI Stage 1 Gatekeeper, 11-pattern prompt-injection shield, Deterministic Severity Floor, and Dual-Audience EN/BM outputs',
+      'Zero-dependency authenticated 3D Digital Twin HMI (salted scrypt login, 5-attempt lockout, ALCOA+ NDJSON audit log, <10ms Copilot scope guard) with live GitHub Pages Demo Mode',
+      'Automated CI verifying 70 files for zero leaks, live HTTP HMI security assertions, and live Aedes mTLS Red Line #2 ACL rejection with ephemeral OpenSSL certs',
+    ],
+    verifiedResults: 'All CI security, mTLS ACL, HMI auth/lockout, and 101-node workflow checks passing + live GitHub Pages 3D Demo.',
+    tech: ['n8n', 'Wazuh SIEM', 'Aedes mTLS', 'Three.js', 'Siemens S7-1200', 'Node-RED', 'Hermes Agent'],
+    githubUrl: 'https://github.com/tomita-ichiro/operation-sentinel-cell',
+    liveUrl: 'https://tomita-ichiro.github.io/operation-sentinel-cell/',
+    image: '/images/projects/operation-sentinel-cell.png',
+    accent: 'cobalt',
+    featured: true,
+  },
+  {
+    id: 'ot-plc-live-monitor',
+    index: '04',
     title: 'OT Monitor — Siemens S7-1200 Live Telemetry Dashboard',
     shortTitle: 'OT // MONITOR',
     category: 'Cybersecurity & OT',
@@ -194,7 +223,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ot-mqtt-tls-security-lab',
-    index: '04',
+    index: '05',
     title: 'OT MQTT mTLS Security Lab — Hardened Telemetry Pipeline',
     shortTitle: 'OT mTLS Broker',
     category: 'Cybersecurity & OT',
@@ -221,7 +250,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'attendwise-fyp',
-    index: '05',
+    index: '06',
     title: 'AttendWise — Intelligent QR Attendance System (FYP)',
     shortTitle: 'AttendWise FYP',
     category: 'Full-Stack & Mobile',
@@ -249,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mymahir-it-ticket-triage',
-    index: '06',
+    index: '07',
     title: 'MyMahir IT Ticket Triage (AI Classification)',
     shortTitle: 'IT Ticket Triage',
     category: 'AI & Automation',
@@ -276,7 +305,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ai-sams-face-recognition',
-    index: '07',
+    index: '08',
     title: 'AI-SAMS — AI Face Recognition Attendance System',
     shortTitle: 'AI-SAMS Face ID',
     category: 'AI & Automation',
@@ -302,7 +331,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'real-time-hand-gesture',
-    index: '08',
+    index: '09',
     title: 'Real-Time Hand Gesture Recognition',
     shortTitle: 'Gesture Vision',
     category: 'AI & Automation',
@@ -328,7 +357,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ichiro-dev-portfolio',
-    index: '09',
+    index: '10',
     title: 'ichiro.dev — Interactive 3D Engineering Portfolio',
     shortTitle: 'ichiro.dev',
     category: 'Frontend & Tools',
@@ -356,7 +385,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'interactive-study-guides',
-    index: '10',
+    index: '11',
     title: 'Interactive Study Guides Collection',
     shortTitle: 'Study Guides Hub',
     category: 'Frontend & Tools',
@@ -384,7 +413,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'birthday-love-letter-template',
-    index: '11',
+    index: '12',
     title: 'Birthday & Love-Letter Interactive Template',
     shortTitle: 'Floral Template',
     category: 'Frontend & Tools',
@@ -412,7 +441,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'friend-birthday-whatsapp-android',
-    index: '12',
+    index: '13',
     title: 'Friend Birthday & WhatsApp Manager (Android)',
     shortTitle: 'Friend Birthday App',
     category: 'Full-Stack & Mobile',
@@ -438,7 +467,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'senior-care-coordination-systems',
-    index: '13',
+    index: '14',
     title: 'Senior Care Coordination System (Java EE)',
     shortTitle: 'Senior Care EE',
     category: 'Full-Stack & Mobile',
@@ -464,7 +493,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'diploma-portfolio-website',
-    index: '14',
+    index: '15',
     title: 'Diploma Portfolio Website (2022 Archive)',
     shortTitle: '2022 Diploma Site',
     category: 'Frontend & Tools',
@@ -560,22 +589,22 @@ export const ARCHITECTURES: ArchitectureBlueprint[] = [
   },
   {
     id: 'ot-security',
-    tab: '02 · OT / ICS mTLS',
-    title: 'Hardened OT Telemetry & Live HMI Stack',
+    tab: '02 · Operation Sentinel Cell+',
+    title: 'OT AI SOC, mTLS Broker & 3D Digital Twin',
     subtitle:
-      'Defense-in-depth industrial telemetry pipeline connecting a Siemens S7-1200 PLC to a read-only live dashboard and parameterized MariaDB historian.',
-    repoUrl: 'https://github.com/tomita-ichiro/ot-mqtt-tls-security-lab',
-    repoLabel: 'ot-mqtt-tls-security-lab',
+      'Defense-in-depth OT cybersecurity & grounded AI triage stack protecting a Siemens S7-1214C cell with zero direct PLC actuation, mandatory HITL approval, and an authenticated 3D HMI.',
+    repoUrl: 'https://github.com/tomita-ichiro/operation-sentinel-cell',
+    repoLabel: 'operation-sentinel-cell',
     nodes: [
       {
         id: 'plc',
-        label: 'Siemens S7-1200',
-        sublabel: 'CPU 1214C · TIA V16',
-        layer: 'Purdue Level 1 (Control)',
-        protocol: 'S7comm (TCP 102 · Isolated Lab)',
-        security: 'Hardwired E-Stop independent of software; zero browser write path',
+        label: 'Siemens S7-1214C + Edge',
+        sublabel: '22 PLC Tags · Wazuh SIEM',
+        layer: 'Purdue Level 1–2 (Field & Edge)',
+        protocol: 'S7comm (:102) -> Node-RED Edge',
+        security: 'Hardwired NC E-Stop (I1.1) & Stop (I0.1); custom Wazuh rules 100500–100503 chained off 86600',
         details:
-          'Drives conveyor motor K1 and dual traffic-light outputs (Q0.0–Q1.0), polled read-only by the edge Node-RED gateway.',
+          'Polls 22 physical briefcase tags and aggregates real-time Wazuh FIM + MQTT audit logs on the Ubuntu Edge/SIEM host.',
         x: 9,
         y: 30,
       },
@@ -583,43 +612,43 @@ export const ARCHITECTURES: ArchitectureBlueprint[] = [
         id: 'broker',
         label: 'Aedes mTLS Broker',
         sublabel: 'Port 8883 Only (1883 Off)',
-        layer: 'Purdue Level 2–3 (Secure Conduit)',
+        layer: 'Purdue Level 3 (Secure Conduit)',
         protocol: 'MQTTS · TLS 1.2+ Mutual Auth',
-        security: 'Client X.509 CN == MQTT username + bcrypt hash + per-user topic ACL + audit log',
+        security: 'Client X.509 CN == MQTT user + bcrypt + role ACL denying cell04/cmd to sentinel-advisory',
         details:
-          'Rejects mismatched certificates, invalid hashes, and cross-user/wildcard topic access; logs all auth/ACL events to mqtt.log.',
+          'Enforces Red Line #2 at the broker boundary, writes structured JSONL audit logs for Wazuh, and streams events non-blocking to n8n.',
         x: 40,
         y: 30,
       },
       {
-        id: 'dashboard',
-        label: 'OT // MONITOR Web UI',
-        sublabel: 'Read-Only WebSocket (/ot-live)',
-        layer: 'Monitoring Layer',
-        protocol: 'WebSocket JSON + 1s Heartbeat',
-        security: 'Loopback-bound local server (127.0.0.1:5173); explicit STALE >10s detection',
+        id: 'n8n-hitl',
+        label: 'n8n SPPC 01–06 + HITL',
+        sublabel: '6-File RAG · Zero-Tunnel Poller',
+        layer: 'Purdue Level 3.5 (AI SOC)',
+        protocol: 'Localhost Webhooks + Outbound HTTPS',
+        security: '11-pattern prompt-injection shield, Severity Floor, Alert Storm Breaker & Shift Supervisor approval gate',
         details:
-          'Renders synchronized K1 conveyor animation, tower lamps, stop count, and live downtime duration without sending PLC commands.',
+          'Requires human Telegram/Sheets approval before issuing Act 854 SOC reports or publishing EN/BM shop-floor advisory banners.',
         x: 72,
         y: 20,
       },
       {
-        id: 'mariadb',
-        label: 'MariaDB Historian',
-        sublabel: 'plant.traffic_light_log',
-        layer: 'Historian Layer',
-        protocol: 'Localhost 3306 · Parameterized SQL',
-        security: 'Component allowlist + ? placeholders + least-privilege INSERT/SELECT grant pattern',
+        id: 'dashboard-3d',
+        label: '3D Digital Twin + MariaDB',
+        sublabel: 'Three.js (:5173) · Parameterized SQL',
+        layer: 'Read-Only HMI & Historian',
+        protocol: 'Authenticated Same-Origin WS Proxy',
+        security: 'Salted scrypt login, 5-fail lockout, ALCOA+ NDJSON audit log, <10ms Copilot scope guard',
         details:
-          'Persists state-change events with millisecond Unix and human-readable timestamps while blocking dynamic SQL injection.',
+          'Visualizes live S7-1214C conveyor motion, sensors, %M50.x memory guard, and approved EN/BM banners with zero PLC write paths.',
         x: 72,
         y: 72,
       },
     ],
     edges: [
       { from: 'plc', to: 'broker', label: 'S7 -> mTLS 8883' },
-      { from: 'broker', to: 'dashboard', label: 'Read-Only WS' },
-      { from: 'broker', to: 'mariadb', label: 'Parameterized SQL' },
+      { from: 'broker', to: 'n8n-hitl', label: 'Events / Banner' },
+      { from: 'broker', to: 'dashboard-3d', label: 'Read-Only WS + SQL' },
     ],
   },
   {
@@ -774,9 +803,9 @@ export const TIMELINE: TimelineEntry[] = [
     summary:
       'Intensive hands-on Industry 4.0 training spanning Blue Team SIEM, enterprise network segmentation, OT/ICS hardening, and Generative AI workflow automation.',
     bullets: [
+      'Engineered Operation Sentinel Cell+ capstone: 6 n8n HITL workflows (101 nodes), zero-tunnel Telegram approval poller, hardened Aedes mTLS broker, Wazuh custom rules (100500–100503), MV3 Wazuh Copilot extension, and an authenticated Three.js 3D Digital Twin.',
       'Built a 34-node n8n Smart Factory AI Assistant (PostgreSQL + PGVector RAG + Telegram/Docs) and an autonomous Hermes Job Scout Agent with weekday Telegram cron digests.',
-      'Hardened an Aedes MQTT OT telemetry pipeline with Mutual TLS 1.2+, X.509 CN binding, bcrypt auth, topic ACLs, and parameterized MariaDB logging.',
-      'Configured OPNsense VLAN segmentation (Staff/Guest/IoT), Wazuh SIEM threat hunting/FIM rules, and a live read-only Siemens S7-1200 WebSocket dashboard.',
+      'Configured OPNsense VLAN segmentation (Staff/Guest/IoT), Wazuh SIEM threat hunting/FIM rules, parameterized MariaDB historians, and live Siemens S7-1200 telemetry dashboards.',
     ],
     tags: ['n8n', 'Hermes Agent', 'Wazuh', 'OPNsense', 'Siemens S7-1200', 'Node-RED', 'mTLS'],
   },

@@ -17,7 +17,7 @@ interface TermLine {
 }
 
 const QUICK_ACTIONS = [
-  { label: 'Jump to Selected Work (14 Repos)', href: '#work', tag: 'Section' },
+  { label: 'Jump to Selected Work (15 Repos)', href: '#work', tag: 'Section' },
   { label: 'Jump to Interactive Architecture Explorer', href: '#architecture', tag: 'Section' },
   { label: 'Jump to Skills & Capabilities', href: '#skills', tag: 'Section' },
   { label: 'Jump to About & 3D Swinging Lanyard', href: '#about', tag: 'Section' },
@@ -131,7 +131,7 @@ export function CommandTerminal({
       });
       next.push({
         kind: 'out',
-        text: 'Hands-on training covering n8n Smart Factory AI RAG, Hermes Agent automation & Telegram cron, Wazuh SIEM, OPNsense VLAN firewalls, Siemens S7-1200 OT hardening, Aedes mTLS MQTT, and Node-RED live dashboards.',
+        text: 'Hands-on training & Operation Sentinel Cell+ capstone covering 6-workflow n8n HITL AI SOC, Smart Factory PGVector RAG, Hermes Agent skills & cron, Wazuh SIEM/FIM rules, OPNsense VLANs, Siemens S7-1214C hardening, Aedes mTLS MQTT, and an authenticated Three.js 3D Digital Twin.',
       });
     } else if (cmd === 'awards') {
       RECOGNITIONS.slice(0, 4).forEach((r) =>
