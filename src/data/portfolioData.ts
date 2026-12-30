@@ -327,6 +327,7 @@ export const PROJECTS: ProjectItem[] = [
     verifiedResults: '15/15 PHP E2E API/lint checks + 7/7 Python pytest checks passing on GitHub Actions CI.',
     tech: ['PHP 8 PDO', 'Python', 'OpenCV YuNet/SFace', 'REST API', 'SQLite', 'MySQL', 'GitHub Actions'],
     githubUrl: 'https://github.com/tomita-ichiro/Student-Attendance-Management-System',
+    image: '/images/projects/ai-sams-face-scanner.png',
     accent: 'cobalt',
   },
   {
@@ -489,6 +490,7 @@ export const PROJECTS: ProjectItem[] = [
     verifiedResults: 'All 32 Java EE servlets & JavaBean models compile cleanly on JDK 11 GitHub Actions CI.',
     tech: ['Java EE', 'Servlets', 'JSP', 'JDBC', 'Apache Derby', 'jBCrypt', 'GitHub Actions'],
     githubUrl: 'https://github.com/tomita-ichiro/SeniorCareCoordinationSystems',
+    image: '/images/projects/senior-care-history.png',
     accent: 'ember',
   },
   {
