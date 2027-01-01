@@ -414,10 +414,10 @@ export function WorkGallery() {
     <section id="work" className="relative mx-auto max-w-[1320px] overflow-x-clip px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       {/* Section Heading */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0.85, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
         className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
       >
         <div>
@@ -513,7 +513,7 @@ export function WorkGallery() {
             <button
               type="button"
               onClick={() => setSelectedProject(currentFeatured)}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] transition hover:opacity-90 sm:px-5 sm:text-xs"
+              className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-4 py-2.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] hover:opacity-90 sm:px-5 sm:text-xs"
             >
               <Layers className="h-3.5 w-3.5" />
               Inspect Case Study
@@ -573,12 +573,12 @@ export function WorkGallery() {
               <motion.article
                 layout
                 key={project.id}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0.85, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.05 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="glass-panel group flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_18px_50px_rgba(37,99,235,0.2)]"
+                transition={{ duration: 0.26, delay: (i % 3) * 0.04, ease: [0.23, 1, 0.32, 1] }}
+                className="glass-panel group flex flex-col overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_14px_36px_rgba(37,99,235,0.12)] dark:hover:shadow-[0_18px_50px_rgba(37,99,235,0.2)]"
               >
                 <div
                   onClick={() => setSelectedProject(project)}
@@ -730,7 +730,7 @@ export function WorkGallery() {
                 </ul>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-[#22c55e]/25 bg-[#22c55e]/10 p-4 font-mono-tech text-xs text-[#86efac]">
+              <div className="mt-5 rounded-2xl border border-[#15803d]/25 bg-[#22c55e]/10 p-4 font-mono-tech text-xs text-[#15803d] dark:border-[#22c55e]/25 dark:text-[#86efac]">
                 <strong>Verified Evidence:</strong> {selectedProject.verifiedResults}
               </div>
 

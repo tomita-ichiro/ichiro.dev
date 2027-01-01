@@ -27,13 +27,13 @@
     --selection-bg: #2563eb;
   }
 
-  /* LIGHT MODE — Preserved Cobalt Blue + Solar Ember Orange */
+  /* LIGHT MODE (Default) — Crisp Studio Surface + Cobalt Blue + Solar Ember */
   html.light {
-    --bg: #f4f5f7;
+    --bg: #f6f7f9;
     --bg-elevated: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.88);
-    --line: rgba(15, 23, 42, 0.11);
-    --line-strong: rgba(15, 23, 42, 0.24);
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --line: rgba(11, 16, 27, 0.085);
+    --line-strong: rgba(11, 16, 27, 0.18);
     --text: #0b101b;
     --text-muted: #4b5a70;
 
@@ -46,9 +46,10 @@
     --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 45%, #ff5a1f 100%);
     --accent-grad-h: linear-gradient(90deg, #2563eb 0%, #ff5a1f 100%);
 
-    --stroke-color: rgba(11, 16, 27, 0.14);
-    --grid-line: rgba(15, 23, 42, 0.05);
+    --stroke-color: rgba(11, 16, 27, 0.08);
+    --grid-line: rgba(15, 23, 42, 0.024);
     --selection-bg: #ff5a1f;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   html {
@@ -114,12 +115,29 @@
   animation: marquee-scroll 34s linear infinite;
 }
 
-/* Subtle glass panel */
+/* Subtle glass panel — hairline-crisp in Light Mode, translucent obsidian in Dark Mode */
 .glass-panel {
   background: var(--bg-card);
   border: 1px solid var(--line);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html.light .glass-panel {
+  box-shadow: 0 1px 2px rgba(11, 16, 27, 0.04);
+}
+
+/* Tactile press feedback (Emil Kowalski design engineering) */
+.pressable {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active {
+    transform: none;
+  }
 }
 
 /* Dual-tone atmospheric rim glow: Dark = Rose Pink Crown + Soft Blue Horizon | Light = Ember + Cobalt */
@@ -143,9 +161,9 @@
 
 html.light .hero-top-arc {
   background: radial-gradient(
-    ellipse 58% 36% at 50% 10%,
-    rgba(255, 90, 31, 0.22) 0%,
-    rgba(255, 130, 71, 0.08) 40%,
+    ellipse 58% 36% at 50% 8%,
+    rgba(255, 90, 31, 0.14) 0%,
+    rgba(255, 130, 71, 0.05) 40%,
     transparent 74%
   );
 }
@@ -153,8 +171,8 @@ html.light .hero-top-arc {
 html.light .hero-bottom-glow {
   background: radial-gradient(
     ellipse 64% 48% at 52% 76%,
-    rgba(37, 99, 235, 0.2) 0%,
-    rgba(79, 141, 255, 0.08) 44%,
+    rgba(37, 99, 235, 0.13) 0%,
+    rgba(79, 141, 255, 0.05) 44%,
     transparent 76%
   );
 }

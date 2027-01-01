@@ -43,7 +43,7 @@ export function Navbar({
         <div className="relative flex w-full max-w-5xl justify-center">
           <nav
             aria-label="Primary navigation"
-            className="glass-panel flex w-full items-center justify-between gap-1.5 rounded-full px-2.5 py-2 shadow-[0_14px_45px_rgba(0,0,0,0.42)] sm:gap-2 sm:px-3"
+            className="glass-panel flex w-full items-center justify-between gap-1.5 rounded-full px-2.5 py-2 shadow-[0_8px_28px_rgba(11,16,27,0.08)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.42)] sm:gap-2 sm:px-3"
           >
             {/* Brand Monogram */}
             <a
@@ -67,7 +67,7 @@ export function Navbar({
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors hover:bg-white/5 hover:text-[var(--text)]"
+                    className="rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] transition-colors duration-150 hover:bg-black/[0.045] hover:text-[var(--text)] dark:hover:bg-white/5"
                   >
                     {item.label}
                   </a>
@@ -171,7 +171,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={onOpenMessage}
-                className="hidden items-center gap-1.5 rounded-full bg-[var(--text)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] transition hover:scale-[1.03] hover:opacity-90 sm:inline-flex"
+                className="pressable hidden items-center gap-1.5 rounded-full bg-[var(--text)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] hover:opacity-90 sm:inline-flex"
               >
                 <span>Hire Me</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />

@@ -142,10 +142,10 @@ export function ArchitectureExplorer() {
   return (
     <section id="architecture" className="relative mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0.85, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
         className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end"
       >
         <div className="min-w-0">

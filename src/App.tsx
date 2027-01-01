@@ -16,7 +16,7 @@ import { CommandTerminal } from './components/CommandTerminal';
 import { PROFILE } from './data/portfolioData';
 
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [messageOpen, setMessageOpen] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);

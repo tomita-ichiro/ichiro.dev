@@ -5,9 +5,13 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, RoundedBox } from '@react-three/drei';
 import { PROFILE } from '../data/portfolioData';
 
-const SEGMENTS = 7;
-const REST_LEN = 0.185;
-const RIBBON_SAMPLES = 28;
+const REST_HANG_DESKTOP = 1.11;
+const REST_HANG_COMPACT = 1.26;
+const GRAVITY = 28;
+const K_STRETCH = 120;
+const C_CORD = 4.6;
+const C_AIR = 2.3;
+const RIBBON_SAMPLES = 32;
 const RIBBON_HALF_WIDTH = 0.082;
 
 interface Lanyard3DProps {
@@ -383,30 +387,36 @@ function InteractiveBadgeScene({
   useEffect(() => () => backTex.dispose(), [backTex]);
   useEffect(() => () => strapTex.dispose(), [strapTex]);
 
-  // Dynamic anchor synced directly to the right-column slot inside the oversized full-section canvas
+  // Dynamic anchor + true spring-pendulum badge state (silky 60-144Hz elastic physics, 100% static at rest)
   const anchorRef = useRef(new THREE.Vector3(2.0, 2.25, 0));
   const initializedRef = useRef(false);
 
-  const nodesRef = useRef<THREE.Vector3[]>(
-    Array.from({ length: SEGMENTS }, (_, i) => new THREE.Vector3(2.0, 2.25 - i * REST_LEN, 0)),
-  );
-  const prevNodesRef = useRef<THREE.Vector3[]>(
-    Array.from({ length: SEGMENTS }, (_, i) => new THREE.Vector3(2.0, 2.25 - i * REST_LEN, 0)),
-  );
+  const badgePosRef = useRef(new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP, 0));
+  const badgeVelRef = useRef(new THREE.Vector3(0, 0, 0));
+  const mid1Ref = useRef(new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP * 0.33, 0));
+  const mid2Ref = useRef(new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP * 0.67, 0));
+  const ribbonPointsRef = useRef<THREE.Vector3[]>([
+    new THREE.Vector3(2.0, 2.25, 0),
+    new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP * 0.33, 0),
+    new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP * 0.67, 0),
+    new THREE.Vector3(2.0, 2.25 - REST_HANG_DESKTOP, 0),
+  ]);
 
   const cardGroupRef = useRef<THREE.Group>(null);
   const strapMeshRef = useRef<THREE.Mesh>(null);
   const dragOffsetRef = useRef(new THREE.Vector3());
   const spinYRef = useRef(0);
-  const spinVelRef = useRef(0.014);
+  const spinVelRef = useRef(0);
   const lastDragXRef = useRef(0);
   const targetPointRef = useRef(new THREE.Vector3());
+  const scratchA = useMemo(() => new THREE.Vector3(), []);
+  const scratchB = useMemo(() => new THREE.Vector3(), []);
   const rayPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
   const ribbonGeo = useMemo(() => {
     const geo = createRibbonGeometry();
-    const curve = new THREE.CatmullRomCurve3(nodesRef.current);
+    const curve = new THREE.CatmullRomCurve3(ribbonPointsRef.current);
     updateRibbonGeometry(geo, curve);
     return geo;
   }, []);
@@ -466,9 +476,9 @@ function InteractiveBadgeScene({
 
       // Prevent text selection underneath only when directly grabbing the 3D badge!
       ev.preventDefault();
-      const tip = nodesRef.current[SEGMENTS - 1];
-      dragOffsetRef.current.copy(tip).sub(hit.point);
+      dragOffsetRef.current.copy(badgePosRef.current).sub(hit.point);
       lastDragXRef.current = hit.point.x;
+      badgeVelRef.current.set(0, 0, 0);
       draggingRef.current = true;
       setDragging(true);
     };
@@ -497,13 +507,17 @@ function InteractiveBadgeScene({
     };
   }, [camera, gl, raycaster]);
 
-  const effectiveRestLen = compact ? 0.21 : REST_LEN;
+  const restHangLen = compact ? REST_HANG_COMPACT : REST_HANG_DESKTOP;
+  const unstretchedLen = restHangLen - GRAVITY / K_STRETCH; // exact gravity equilibrium at restHangLen
   const badgeScale = compact ? Math.min(0.76, Math.max(0.56, (viewport.width * 0.56) / 1.66)) : 0.65;
 
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.032);
-    const nodes = nodesRef.current;
-    const prev = prevNodesRef.current;
+  useFrame((_state, delta) => {
+    const dt = Math.min(delta, 0.033);
+    if (dt <= 0) return;
+
+    const anchor = anchorRef.current;
+    const pos = badgePosRef.current;
+    const vel = badgeVelRef.current;
 
     // 0. Sync anchor cleanly with the layout placeholder inside the canvas
     if (anchorSlotRef.current) {
@@ -514,43 +528,25 @@ function InteractiveBadgeScene({
         const normTopY = (slotRect.top - canvasRect.top) / canvasRect.height;
         const worldX = (normX - 0.5) * viewport.width;
         const worldY = (0.5 - normTopY) * viewport.height + (compact ? -0.04 : 0.85);
-        anchorRef.current.set(worldX, worldY, 0);
+        anchor.set(worldX, worldY, 0);
 
         if (!initializedRef.current) {
           initializedRef.current = true;
-          for (let i = 0; i < SEGMENTS; i++) {
-            nodes[i].set(worldX, worldY - i * effectiveRestLen, 0);
-            prev[i].set(worldX, worldY - i * effectiveRestLen, 0);
-          }
+          pos.set(worldX, worldY - restHangLen, 0);
+          vel.set(0, 0, 0);
+          mid1Ref.current.set(worldX, worldY - restHangLen * 0.33, 0);
+          mid2Ref.current.set(worldX, worldY - restHangLen * 0.67, 0);
         }
       }
     }
 
-    const anchor = anchorRef.current;
-
-    // 1. Verlet integration with natural gravity & soft air damping
-    const damping = 0.974;
-    const gravity = -24;
-
-    for (let i = 1; i < SEGMENTS; i++) {
-      const curr = nodes[i];
-      const old = prev[i];
-      const vx = (curr.x - old.x) * damping;
-      const vy = (curr.y - old.y) * damping;
-      const vz = (curr.z - old.z) * damping;
-      old.copy(curr);
-      curr.x += vx;
-      curr.y += vy + gravity * dt * dt;
-      curr.z += vz;
-    }
-
-    // 2. Smooth 3D drag across entire section — including lifting UP above the card!
+    // 1. Update badge position: direct framerate-independent drag OR 4x sub-stepped Hookean spring-pendulum
     if (draggingRef.current) {
       raycaster.setFromCamera(pointerNdcRef.current, camera);
       raycaster.ray.intersectPlane(rayPlane, targetPointRef.current);
-      const desired = targetPointRef.current.clone().add(dragOffsetRef.current);
+      const desired = scratchA.copy(targetPointRef.current).add(dragOffsetRef.current);
 
-      // Safe bounds inside canvas so the card NEVER clips on ANY side
+      // Safe viewport bounds so the badge never clips on any side
       const halfCardW = 0.86 * badgeScale;
       const cardBottomDrop = 2.48 * badgeScale;
       const maxX = Math.max(0.6, viewport.width / 2 - halfCardW - 0.12);
@@ -558,77 +554,151 @@ function InteractiveBadgeScene({
       const maxY = viewport.height / 2 - 0.2;
       desired.x = THREE.MathUtils.clamp(desired.x, -maxX, maxX);
       desired.y = THREE.MathUtils.clamp(desired.y, minY, maxY);
-      desired.z = 0.35;
+      desired.z = 0.32;
 
-      const tip = nodes[SEGMENTS - 1];
+      // Soft rubber-band resistance only beyond ~2.1x rest length so normal pulls feel effortless & 1:1
+      const fromAnchor = scratchB.copy(desired).sub(anchor);
+      const rawDist = fromAnchor.length();
+      const softLimit = restHangLen * 2.05;
+      if (rawDist > softLimit) {
+        const dampedDist = softLimit + (rawDist - softLimit) * 0.28;
+        desired.copy(anchor).add(fromAnchor.normalize().multiplyScalar(dampedDist));
+      }
+
+      const prevX = pos.x;
+      const prevY = pos.y;
+      const prevZ = pos.z;
+
+      // Framerate-independent buttery cursor follow
+      const followAlpha = 1 - Math.exp(-32 * dt);
+      pos.lerp(desired, followAlpha);
+
+      // Track smooth release velocity (capped so fast flicks feel controlled & natural)
+      const instVx = THREE.MathUtils.clamp((pos.x - prevX) / dt, -14, 14);
+      const instVy = THREE.MathUtils.clamp((pos.y - prevY) / dt, -14, 14);
+      const instVz = THREE.MathUtils.clamp((pos.z - prevZ) / dt, -6, 6);
+      const velAlpha = 1 - Math.exp(-16 * dt);
+      vel.x = THREE.MathUtils.lerp(vel.x, instVx, velAlpha);
+      vel.y = THREE.MathUtils.lerp(vel.y, instVy, velAlpha);
+      vel.z = THREE.MathUtils.lerp(vel.z, instVz, velAlpha);
+
       const dx = desired.x - lastDragXRef.current;
-      spinVelRef.current = THREE.MathUtils.lerp(spinVelRef.current, dx * 3.1, 0.32);
+      spinVelRef.current = THREE.MathUtils.lerp(spinVelRef.current, dx * 3.0, 1 - Math.exp(-18 * dt));
       lastDragXRef.current = desired.x;
-
-      tip.lerp(desired, 0.52);
-
-      // When lifted upward past anchor, keep intermediate ribbon smoothly curved (never kinked straight)
-      if (tip.y > anchor.y - 0.35) {
-        const bendDir = tip.x >= anchor.x ? 1 : -1;
-        for (let i = 1; i < SEGMENTS - 1; i++) {
-          nodes[i].x += bendDir * 0.008;
-        }
-      }
     } else {
-      const t = state.clock.getElapsedTime();
-      nodes[SEGMENTS - 1].x += Math.sin(t * 1.15) * 0.0012;
-      const normalized = Math.atan2(Math.sin(spinYRef.current), Math.cos(spinYRef.current));
-      spinVelRef.current += -normalized * 0.045;
-      spinVelRef.current *= 0.94;
-    }
+      // 4x sub-stepped semi-implicit Euler spring-pendulum (zero 1-frame teleport, silky elastic bounce)
+      const SUBSTEPS = 4;
+      const subDt = dt / SUBSTEPS;
+      const airDecay = Math.exp(-C_AIR * subDt);
 
-    // 3. Distance constraints (non-stretchy woven lanyard ribbon; allows swinging up & all around freely)
-    for (let iter = 0; iter < 14; iter++) {
-      nodes[0].copy(anchor);
-      for (let i = 0; i < SEGMENTS - 1; i++) {
-        const a = nodes[i];
-        const b = nodes[i + 1];
-        const diff = b.clone().sub(a);
-        const dist = diff.length() || 0.0001;
-        const err = (dist - effectiveRestLen) / dist;
-        if (i === 0) {
-          b.addScaledVector(diff, -err);
-        } else {
-          a.addScaledVector(diff, err * 0.5);
-          b.addScaledVector(diff, -err * 0.5);
+      for (let s = 0; s < SUBSTEPS; s++) {
+        const toBadge = scratchA.copy(pos).sub(anchor);
+        const dist = toBadge.length();
+
+        let ax = 0;
+        let ay = -GRAVITY;
+        let az = -pos.z * 38 - vel.z * 7.5;
+
+        if (dist > unstretchedLen && dist > 0.0001) {
+          const nx = toBadge.x / dist;
+          const ny = toBadge.y / dist;
+          const nz = toBadge.z / dist;
+          const stretch = dist - unstretchedLen;
+          const vRadial = vel.x * nx + vel.y * ny + vel.z * nz;
+          const tension = Math.max(0, stretch * K_STRETCH + vRadial * C_CORD);
+          ax -= nx * tension;
+          ay -= ny * tension;
+          az -= nz * tension;
         }
+
+        vel.x = (vel.x + ax * subDt) * airDecay;
+        vel.y = (vel.y + ay * subDt) * airDecay;
+        vel.z = (vel.z + az * subDt) * airDecay;
+
+        pos.x += vel.x * subDt;
+        pos.y += vel.y * subDt;
+        pos.z += vel.z * subDt;
+      }
+
+      // Gentle magnetic micro-settle only when virtually motionless so it comes to 100% static rest
+      const restY = anchor.y - restHangLen;
+      const distFromRest = Math.hypot(pos.x - anchor.x, pos.y - restY, pos.z);
+      if (vel.lengthSq() < 0.0004 && distFromRest < 0.006) {
+        pos.set(anchor.x, restY, 0);
+        vel.set(0, 0, 0);
+      }
+
+      // Smooth front-facing spin return (zero idle sway)
+      const normalized = Math.atan2(Math.sin(spinYRef.current), Math.cos(spinYRef.current));
+      spinVelRef.current += -normalized * 3.4 * dt;
+      spinVelRef.current *= Math.exp(-5.5 * dt);
+      if (Math.abs(normalized) < 0.0015 && Math.abs(spinVelRef.current) < 0.0015) {
+        spinYRef.current = 0;
+        spinVelRef.current = 0;
       }
     }
 
-    // 4. Update curved flat woven lanyard ribbon in-place
+    // 2. Smooth 4-point catenary/inertia ribbon curve from anchor -> mid1 -> mid2 -> badgePos
+    const toBadge = scratchA.copy(pos).sub(anchor);
+    const curLen = toBadge.length();
+    const slack = Math.max(0, restHangLen - curLen);
+    const sag = Math.min(0.65, slack * 0.72);
+    const whipX = THREE.MathUtils.clamp(-vel.x * 0.018, -0.18, 0.18);
+    const liftBend = pos.y > anchor.y - 0.25 ? (pos.x >= anchor.x ? 0.24 : -0.24) : 0;
+
+    const targetMid1X = THREE.MathUtils.lerp(anchor.x, pos.x, 0.34) + whipX * 0.55 + liftBend * 0.6;
+    const targetMid1Y = THREE.MathUtils.lerp(anchor.y, pos.y, 0.34) - sag * 0.85;
+    const targetMid1Z = THREE.MathUtils.lerp(anchor.z, pos.z, 0.34);
+
+    const targetMid2X = THREE.MathUtils.lerp(anchor.x, pos.x, 0.68) + whipX + liftBend;
+    const targetMid2Y = THREE.MathUtils.lerp(anchor.y, pos.y, 0.68) - sag;
+    const targetMid2Z = THREE.MathUtils.lerp(anchor.z, pos.z, 0.68);
+
+    const midAlpha = 1 - Math.exp(-22 * dt);
+    mid1Ref.current.x = THREE.MathUtils.lerp(mid1Ref.current.x, targetMid1X, midAlpha);
+    mid1Ref.current.y = THREE.MathUtils.lerp(mid1Ref.current.y, targetMid1Y, midAlpha);
+    mid1Ref.current.z = THREE.MathUtils.lerp(mid1Ref.current.z, targetMid1Z, midAlpha);
+
+    mid2Ref.current.x = THREE.MathUtils.lerp(mid2Ref.current.x, targetMid2X, midAlpha);
+    mid2Ref.current.y = THREE.MathUtils.lerp(mid2Ref.current.y, targetMid2Y, midAlpha);
+    mid2Ref.current.z = THREE.MathUtils.lerp(mid2Ref.current.z, targetMid2Z, midAlpha);
+
+    const pts = ribbonPointsRef.current;
+    pts[0].copy(anchor);
+    pts[1].copy(mid1Ref.current);
+    pts[2].copy(mid2Ref.current);
+    pts[3].copy(pos);
+
     if (strapMeshRef.current) {
-      const curve = new THREE.CatmullRomCurve3(nodes);
+      const curve = new THREE.CatmullRomCurve3(pts);
       updateRibbonGeometry(ribbonGeo, curve);
     }
 
-    // 5. Align 3D card mesh to rope tip tangent + spin physics
+    // 3. Smooth jitter-free 3D badge orientation from true pendulum angle + velocity inertia
     if (cardGroupRef.current) {
-      const tip = nodes[SEGMENTS - 1];
-      const beforeTip = nodes[SEGMENTS - 2];
-      const dir = tip.clone().sub(beforeTip).normalize();
+      cardGroupRef.current.position.copy(pos);
 
-      cardGroupRef.current.position.copy(tip);
-      // Keep card gracefully upright even if lifted above anchor while still responding to swing
-      const rawSwingZ = Math.atan2(dir.x, -dir.y);
-      const clampedSwingZ = THREE.MathUtils.clamp(rawSwingZ, -0.78, 0.78);
-      const swingX = THREE.MathUtils.clamp(Math.atan2(dir.z, -dir.y), -0.45, 0.45);
+      const rawPendulumZ = Math.atan2(toBadge.x, Math.max(0.25, -toBadge.y));
+      const inertiaZ = THREE.MathUtils.clamp(-vel.x * 0.032, -0.32, 0.32);
+      const targetSwingZ = THREE.MathUtils.clamp(rawPendulumZ * 0.78 + inertiaZ, -0.72, 0.72);
+      const targetSwingX = THREE.MathUtils.clamp(Math.atan2(toBadge.z, Math.max(0.3, -toBadge.y)) * 0.55, -0.38, 0.38);
 
-      spinYRef.current += spinVelRef.current * dt * 10;
-      const hoverTiltX = !draggingRef.current && hoveredRef.current ? -pointerNdcRef.current.y * 0.14 : 0;
-      const hoverTiltY = !draggingRef.current && hoveredRef.current ? pointerNdcRef.current.x * 0.18 : 0;
+      spinYRef.current += spinVelRef.current * dt * 8.5;
+      const hoverTiltX = !draggingRef.current && hoveredRef.current ? -pointerNdcRef.current.y * 0.12 : 0;
+      const hoverTiltY = !draggingRef.current && hoveredRef.current ? pointerNdcRef.current.x * 0.16 : 0;
 
-      cardGroupRef.current.rotation.z = THREE.MathUtils.lerp(cardGroupRef.current.rotation.z, clampedSwingZ * 0.88, 0.22);
+      const rotAlpha = 1 - Math.exp(-16 * dt);
+      cardGroupRef.current.rotation.z = THREE.MathUtils.lerp(cardGroupRef.current.rotation.z, targetSwingZ, rotAlpha);
       cardGroupRef.current.rotation.x = THREE.MathUtils.lerp(
         cardGroupRef.current.rotation.x,
-        swingX * 0.65 + hoverTiltX,
-        0.2,
+        targetSwingX + hoverTiltX,
+        rotAlpha,
       );
-      cardGroupRef.current.rotation.y = spinYRef.current + hoverTiltY;
+      cardGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+        cardGroupRef.current.rotation.y,
+        spinYRef.current + hoverTiltY,
+        rotAlpha,
+      );
     }
   });
 

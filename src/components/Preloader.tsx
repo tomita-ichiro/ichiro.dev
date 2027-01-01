@@ -82,7 +82,7 @@ export function Preloader({ onDone }: PreloaderProps) {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ y: '-100%', transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050711] text-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)]"
         >
           <div className="pointer-events-none absolute inset-0 hero-top-arc opacity-75" />
           <div className="pointer-events-none absolute inset-0 hero-bottom-glow opacity-75" />
@@ -92,19 +92,19 @@ export function Preloader({ onDone }: PreloaderProps) {
             transition={{ duration: 0.25 }}
             className="relative z-10 flex flex-col items-center gap-6 px-6"
           >
-            <div className="text-center font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#9aa7c4] sm:text-[11px] sm:tracking-[0.35em]">
+            <div className="text-center font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)] sm:text-[11px] sm:tracking-[0.35em]">
               ICHIRO.DEV // INITIALIZING PORTFOLIO
             </div>
             <div className="font-display text-4xl font-extrabold tracking-[0.14em] sm:text-6xl">
-              ICHIRO<span className="text-[#f472b6]">.</span>
+              ICHIRO<span className="text-[var(--accent-b-bright)]">.</span>
             </div>
-            <div className="h-[2px] w-56 overflow-hidden rounded-full bg-white/10">
+            <div className="h-[2px] w-56 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
               <div
-                className="h-full bg-gradient-to-r from-[#2563eb] via-[#3b82f6] to-[#f472b6] transition-all duration-75"
-                style={{ width: `${progress}%` }}
+                className="h-full transition-all duration-75"
+                style={{ width: `${progress}%`, background: 'var(--accent-grad-h)' }}
               />
             </div>
-            <div className="font-mono-tech text-xs text-[#9aa7c4]">{String(progress).padStart(3, '0')}%</div>
+            <div className="font-mono-tech text-xs text-[var(--text-muted)]">{String(progress).padStart(3, '0')}%</div>
           </motion.div>
         </motion.div>
       )}

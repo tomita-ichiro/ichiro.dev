@@ -42,10 +42,10 @@ export function JourneyRecognition() {
             return (
               <motion.article
                 key={`${entry.org}-${entry.period}`}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0.85, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.26, delay: idx * 0.03, ease: [0.23, 1, 0.32, 1] }}
                 className="relative pl-10 sm:pl-14 md:pl-20"
               >
                 <div
@@ -140,7 +140,7 @@ export function JourneyRecognition() {
           {RECOGNITIONS.map((item) => (
             <div
               key={item.title}
-              className="group grid grid-cols-1 items-start gap-3 py-6 transition hover:bg-white/[0.02] sm:grid-cols-[1fr_auto] sm:px-4"
+              className="group grid grid-cols-1 items-start gap-3 py-6 transition hover:bg-black/[0.025] dark:hover:bg-white/[0.02] sm:grid-cols-[1fr_auto] sm:px-4"
             >
               <div>
                 <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--accent-a)]">

@@ -55,10 +55,10 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
     <section id="about" className="relative mx-auto max-w-[1320px] overflow-x-clip px-4 py-10 sm:px-6 lg:overflow-x-visible lg:px-8 lg:py-12">
       {/* Unclipped Glass Card (Background Glows Stay Clipped Inside Rounded Border, 3D Badge Moves Freely Above & Across!) */}
       <motion.div
-        initial={{ opacity: 0, y: 26 }}
+        initial={{ opacity: 0.85, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
         className="glass-panel relative rounded-[1.75rem] p-5 sm:rounded-[2rem] sm:p-8 lg:p-9"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem] sm:rounded-[2rem]">
@@ -79,9 +79,9 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
               04 // About Me
             </div>
 
-            {/* Strictly Fixed-Height Box sized cleanly for max 2 lines so Container NEVER Resizes or Clips */}
-            <div className="mt-1.5 flex h-[56px] items-center overflow-hidden sm:h-[96px]">
-              <h2 className="font-display text-[19px] font-extrabold uppercase leading-[1.14] tracking-[-0.025em] sm:text-[34px] sm:leading-[1.08] sm:tracking-[-0.03em] xl:text-[38px]">
+            {/* Balanced Two-Line Typewriter Slot (Unclipped across all phrases) */}
+            <div className="mt-1.5 flex min-h-[56px] items-center sm:min-h-[88px]">
+              <h2 className="font-display text-[19px] font-extrabold uppercase leading-[1.14] tracking-[-0.025em] sm:text-[32px] sm:leading-[1.1] sm:tracking-[-0.03em] xl:text-[34px]">
                 {typed}
                 <span className="ml-1 inline-block h-[0.88em] w-[3px] animate-pulse bg-[var(--accent-a)] align-middle" />
               </h2>
@@ -119,7 +119,7 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
               <a
                 href={PROFILE.resumePath}
                 download="Ichiro-Tomita-Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] transition hover:opacity-90"
+                className="pressable inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bg)] hover:opacity-90"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download Resume
@@ -197,7 +197,7 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
             )}
             <div className="relative z-10 inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] sm:tracking-[0.18em]">
               <Move className="h-3 w-3 shrink-0 text-[var(--accent-a)]" />
-              <span>Grab, swing, lift &amp; spin 3D badge</span>
+              <span>Grab, stretch &amp; spin 3D badge</span>
             </div>
           </div>
         </div>

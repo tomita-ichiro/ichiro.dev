@@ -75,27 +75,27 @@ export function Hero({ onOpenTerminal }: HeroProps) {
       <motion.div
         style={{ scale: ringScale }}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[255px] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent-a)]/30 shadow-[0_0_130px_rgba(37,99,235,0.28),inset_0_0_90px_rgba(244,114,182,0.22)] sm:top-[320px] sm:h-[520px] sm:w-[520px] lg:top-[54%] lg:h-[740px] lg:w-[740px]"
+        className="pointer-events-none absolute left-1/2 top-[255px] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent-a)]/18 shadow-[0_0_90px_rgba(37,99,235,0.12),inset_0_0_64px_rgba(255,90,31,0.09)] dark:border-[var(--accent-a)]/30 dark:shadow-[0_0_130px_rgba(37,99,235,0.28),inset_0_0_90px_rgba(244,114,182,0.22)] sm:top-[320px] sm:h-[520px] sm:w-[520px] lg:top-[54%] lg:h-[740px] lg:w-[740px]"
       />
       <motion.div
         style={{ scale: ringScale }}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[255px] h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent-b-bright)]/30 sm:top-[320px] sm:h-[420px] sm:w-[420px] lg:top-[54%] lg:h-[580px] lg:w-[580px]"
+        className="pointer-events-none absolute left-1/2 top-[255px] h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent-b-bright)]/18 dark:border-[var(--accent-b-bright)]/30 sm:top-[320px] sm:h-[420px] sm:w-[420px] lg:top-[54%] lg:h-[580px] lg:w-[580px]"
       />
 
-      {/* Giant Layered Background Editorial Typography (Centered Behind Portrait, First P & Last O Half-Cropped) */}
+      {/* Giant Layered Background Editorial Typography (Whisper-quiet in Light Mode so foreground text reads effortlessly) */}
       <motion.div
         style={{ x: backdropX, y: backdropScrollY }}
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[240px] z-0 flex -translate-y-1/2 select-none flex-col items-center overflow-hidden sm:top-[305px] lg:top-[53%]"
       >
         <div
-          className="whitespace-nowrap text-center font-display text-[13vw] font-extrabold leading-[0.84] tracking-[-0.02em] opacity-24 sm:text-[13.4vw] lg:text-[12.6vw]"
+          className="whitespace-nowrap text-center font-display text-[13vw] font-extrabold leading-[0.84] tracking-[-0.02em] opacity-[0.065] dark:opacity-24 sm:text-[13.4vw] lg:text-[12.6vw]"
           style={{ color: 'var(--accent-b)' }}
         >
           PORTFOLIO
         </div>
-        <div className="mt-2.5 w-full overflow-hidden sm:mt-3">
+        <div className="mt-2.5 w-full overflow-hidden opacity-45 dark:opacity-100 sm:mt-3">
           <div className="animate-marquee whitespace-nowrap font-display text-[9.5vw] font-extrabold uppercase tracking-[0.04em] text-editorial-stroke lg:text-[7.4vw]">
             <span className="mx-6">ICHIRO TOMITA</span>
             <span className="mx-6 opacity-40" style={{ color: 'var(--accent-a)' }}>·</span>

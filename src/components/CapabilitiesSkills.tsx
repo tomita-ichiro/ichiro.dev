@@ -13,10 +13,10 @@ export function CapabilitiesSkills() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
         {/* LEFT — Editorial Title + Filterable Tech Tile Grid */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0.85, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
         >
           <div className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[var(--accent-b-soft)]">
             03 // Capabilities &amp; Stack
@@ -70,11 +70,11 @@ export function CapabilitiesSkills() {
           {CAPABILITIES.map((cap, i) => (
             <motion.article
               key={cap.num}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0.85, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-panel group relative overflow-hidden rounded-3xl p-5 transition hover:border-[var(--line-strong)] sm:p-8"
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.26, delay: i * 0.04, ease: [0.23, 1, 0.32, 1] }}
+              className="glass-panel group relative overflow-hidden rounded-3xl p-5 transition duration-200 hover:border-[var(--line-strong)] sm:p-8"
             >
               <div className="pointer-events-none absolute right-4 top-3 font-display text-[64px] font-extrabold leading-none text-editorial-stroke opacity-45 transition duration-500 group-hover:opacity-80 sm:-right-4 sm:-top-6 sm:text-[110px]">
                 {cap.num}
