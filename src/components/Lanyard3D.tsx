@@ -139,7 +139,7 @@ function drawFrontTexture(photo: HTMLImageElement | null, isDark: boolean): THRE
   // Header metadata
   ctx.font = '600 20px "JetBrains Mono", monospace';
   ctx.fillStyle = 'rgba(255,255,255,0.62)';
-  ctx.fillText('ID // IT-2026', 44, 92);
+  ctx.fillText('ID // IT-2027', 44, 92);
 
   ctx.fillStyle = isDark ? '#3b82f6' : '#60a5fa';
   ctx.textAlign = 'right';
@@ -288,7 +288,7 @@ function drawBackTexture(isDark: boolean): THREE.CanvasTexture {
 
   ctx.fillStyle = 'rgba(255,255,255,0.38)';
   ctx.font = '500 16px "JetBrains Mono", monospace';
-  ctx.fillText('© 2026 ICHIRO TOMITA · ALL RIGHTS RESERVED', cx, h - 58);
+  ctx.fillText('© 2026–2027 ICHIRO TOMITA · ALL RIGHTS RESERVED', cx, h - 58);
 
   ctx.strokeStyle = 'rgba(255,255,255,0.22)';
   ctx.lineWidth = 4;
@@ -324,7 +324,7 @@ function drawStrapTexture(isDark: boolean): THREE.CanvasTexture {
   ctx.font = '700 28px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('ICHIRO TOMITA  //  2026', 256, 64);
+  ctx.fillText('ICHIRO TOMITA  //  2027', 256, 64);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
@@ -712,7 +712,7 @@ export function Lanyard3D({ isDark, anchorSlotRef, compact = false }: Lanyard3DP
         className="h-56 w-full rounded-2xl object-cover object-top lg:h-64"
       />
       <div className="mt-4 font-display text-xl font-extrabold">ICHIRO TOMITA</div>
-      <div className="font-mono-tech text-[10px] text-[#3b82f6]">ICHIRO.DEV · 2026</div>
+      <div className="font-mono-tech text-[10px] text-[#3b82f6]">ICHIRO.DEV · 2027</div>
     </div>
   );
 

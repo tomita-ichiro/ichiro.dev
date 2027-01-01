@@ -295,7 +295,7 @@ export function Hero({ onOpenTerminal }: HeroProps) {
           <div className="glass-panel hidden w-full max-w-[275px] rounded-2xl p-3.5 lg:block">
             <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
               <span>Current Focus</span>
-              <span className="text-[var(--accent-b-soft)]">SHRDC · 2026</span>
+              <span className="text-[var(--accent-b-soft)]">AI &amp; OT · 2027</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
               Connecting <strong className="text-[var(--text)]">n8n &amp; Hermes AI Agents</strong>,{' '}

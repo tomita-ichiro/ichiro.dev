@@ -80,7 +80,7 @@ npm run dev
 
 ## Copyright & Ownership
 
-**© 2026 Ichiro Tomita (`https://ichiro.dev`). All Rights Reserved.**
+**© 2026–2027 Ichiro Tomita (`https://ichiro.dev`). All Rights Reserved.**
 
 This repository is made public **strictly for portfolio code inspection and technical review** (e.g., by recruiters, hiring managers, and engineering peers). **No license is granted.**
 

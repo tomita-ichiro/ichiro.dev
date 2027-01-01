@@ -820,9 +820,9 @@ export const TIMELINE: TimelineEntry[] = [
     summary:
       'Six-month software engineering internship developing internal digital banking modules and workflow automation in a regulated financial environment.',
     bullets: [
-      'Developed internal Flutter modules for operational workflows, rate feeds, and reporting using Dart, BLoC architecture, and reusable UI components.',
-      'Integrated frontend modules with backend REST APIs to retrieve, validate, and display dynamic operational data.',
-      'Automated an internal operational workflow using Microsoft Power Automate and upheld strict banking confidentiality standards.',
+      'Built Microsoft Power Automate workflows to send task email alerts, archive email attachments to cloud storage, and sync updates to Microsoft Teams.',
+      'Developed and maintained 5 internal digital banking screens using Flutter, Dart, BLoC architecture, and reusable UI components.',
+      'Integrated backend REST APIs and resolved UI, connectivity, and data-retrieval bugs during system testing under strict banking confidentiality.',
     ],
     tags: ['Flutter', 'Dart', 'BLoC', 'REST APIs', 'Power Automate', 'Git/GitHub'],
   },

@@ -97,9 +97,10 @@ export function AboutLanyard({ theme }: { theme: 'dark' | 'light' }) {
               </p>
               <p>
                 During my Software Development internship at{' '}
-                <strong className="text-[var(--text)]">Bank Islam Malaysia Berhad</strong>, I built internal Flutter
-                modules, integrated REST APIs, refactored BLoC components, and automated an operational workflow using
-                Microsoft Power Automate. More recently, through MARA-funded hands-on training at{' '}
+                <strong className="text-[var(--text)]">Bank Islam Malaysia Berhad</strong>, I developed internal Flutter
+                screens, integrated REST APIs, refactored BLoC components, and built Microsoft Power Automate workflows
+                for task alerts, attachment archiving, and Teams updates. More recently, through MARA-funded hands-on
+                training at{' '}
                 <strong className="text-[var(--text)]">SHRDC</strong>, I expanded into{' '}
                 <strong className="text-[var(--text)]">
                   n8n &amp; Hermes AI Agents, PGVector RAG, Node-RED, Siemens S7-1200 OT telemetry, mTLS MQTT hardening,

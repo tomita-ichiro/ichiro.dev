@@ -113,7 +113,7 @@ export function CommandTerminal({
       });
       next.push({
         kind: 'out',
-        text: 'Former Bank Islam Software Dev Intern · SHRDC Cybersecurity & AI Automation Trainee · Selangor, Malaysia.',
+        text: 'Former Bank Islam Software Dev Intern · Completed SHRDC OT Cybersecurity & AI Automation Programme · Selangor, Malaysia.',
       });
     } else if (cmd === 'projects') {
       PROJECTS.forEach((p) =>

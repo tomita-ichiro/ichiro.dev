@@ -542,7 +542,7 @@ export function WorkGallery() {
         </motion.div>
       </div>
 
-      {/* Filterable Complete 9-Repository Archive */}
+      {/* Filterable Complete Repository Archive */}
       <div className="mt-14 sm:mt-20">
         <div className="flex flex-col gap-3 border-b border-[var(--line)] pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pb-5">
           <div className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">
